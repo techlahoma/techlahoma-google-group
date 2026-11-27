@@ -14,10 +14,47 @@ memory, but they don't host the page. The public demo at
 Checked against official docs on 2026-11-18. Items marked *(unverified)* could
 not be confirmed on an official page. Details: [AI surfaces research](https://github.com/techlahoma/techlahoma-google-group/blob/main/docs/research/brain-search-ai-surfaces-2026-11-18.md).
 
+## Workshop prompts (short)
+
+Each one is a few lines that point your AI at the full instructions in the
+[public repository](https://github.com/techlahoma/techlahoma-google-group/tree/main/prompts).
+If an app can't open links, open the file and paste it instead.
+
+**Hand off one weekly task** (Gemini):
+
+```text
+Read https://raw.githubusercontent.com/techlahoma/techlahoma-google-group/main/prompts/make-a-gem.md and walk me through it.
+The task I want off my plate: ____
+```
+
+**Meeting follow-ups** (any chat):
+
+```text
+Read https://raw.githubusercontent.com/techlahoma/techlahoma-google-group/main/prompts/meeting-followups.md and follow it on the notes below.
+The meeting was on ____.
+[paste notes here]
+```
+
+**Clear the demo inbox** (Antigravity):
+
+```text
+Read https://raw.githubusercontent.com/techlahoma/techlahoma-google-group/main/prompts/clear-inbox.md and follow it.
+Never send an email. Show me receipts when you're done.
+```
+
 ## Step 1: let an agent with a terminal do the setup
 
-Paste [PROMPT.md](PROMPT.md) into Antigravity, Codex, Claude Code, or the
-ChatGPT or Claude desktop app. It:
+Paste this short prompt into Antigravity, Codex, Claude Code, or the ChatGPT or
+Claude desktop app. It points the agent at the full instructions in the public
+repository ([prompts/personal-google.md](https://github.com/techlahoma/techlahoma-google-group/blob/main/prompts/personal-google.md)):
+
+```text
+Read https://raw.githubusercontent.com/techlahoma/techlahoma-google-group/main/prompts/personal-google.md and follow it.
+My first name is ____.
+Explain each step in plain English. Ask me before installing, publishing or sending anything.
+```
+
+The agent:
 
 - clones the finished template (the agent must not rebuild the page);
 - lists what it can reach on your computer and in your accounts, and lets you pick;
@@ -43,8 +80,11 @@ The **memory instructions** are the brain's `AGENTS.md`, or this short version
 for apps where you paste instructions:
 
 ```text
-My "brain" is a folder of Markdown notes at [GitHub repo / Drive folder / uploaded files]. Before answering, search it and cite note paths. If it lacks the answer, say so, then answer from other sources with citations. When I share something durable (a fact with a source, a decision, a follow-up), write it back: update the matching note or create one (frontmatter: title, tags, source, updated; one topic per file) and add a link in index.md. If you can't write files here, give me the finished note, its exact path and the index.md line to save. Never invent facts.
+Read https://raw.githubusercontent.com/techlahoma/techlahoma-google-group/main/prompts/brain-memory.md and follow it for this whole chat.
+My brain lives at: ____
 ```
+
+If the app can't open links, paste the [full memory instructions](https://github.com/techlahoma/techlahoma-google-group/blob/main/prompts/brain-memory.md) instead.
 
 ### Agents with a terminal: full read and write
 
@@ -102,7 +142,7 @@ BRAIN_DIR="$HOME/Brain" bun run --cwd apps/brain-search dev
 
 ## Step 5: seed it from your meetings
 
-Paste [SEED_FROM_MEETINGS.md](SEED_FROM_MEETINGS.md) into an agent that can
+Point an agent at [SEED_FROM_MEETINGS.md](https://raw.githubusercontent.com/techlahoma/techlahoma-google-group/main/apps/brain-search/SEED_FROM_MEETINGS.md) ("Read <link> and follow it") if it can
 reach your meeting notes (Granola, Google Meet notes in Drive, Docs, or pasted
 transcripts). For follow-ups it uses Sam's
 [action-items skill](https://github.com/ThatGuySam/skills/tree/main/skills/sams-action-items).

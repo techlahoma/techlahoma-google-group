@@ -150,7 +150,7 @@ export function homeHtml(ctx: RenderContext, indexError = false): string {
           <button type="button" class="gbutton" data-random>I'm Feeling Lucky</button>
         </div>
       </form>
-      <p class="home-hint">Psst: click the logo and type to rename it.</p>
+      <p class="home-hint">Psst: click the logo and type your name to make it yours.</p>
       ${indexError ? '<p class="notice">The search index is missing. Run <code>bun run --cwd apps/brain-search index</code>, then reload.</p>' : ''}
     </section>`;
 }

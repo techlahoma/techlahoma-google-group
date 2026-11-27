@@ -262,10 +262,14 @@ function paintChrome(): void {
 function saveLogo(input: HTMLInputElement): void {
   const text = cleanLogo(input.value);
   const fallback = logoText({...ctx(), settings: {...settings, logo: ''}});
+  const changed = settings.logo !== (text === fallback ? '' : text);
   settings.logo = text === fallback ? '' : text;
   input.value = logoText(ctx());
   saveSettings(storage, settings);
   paintLogo();
+  if (changed && settings.logo) {
+    showToast(`It's yours. Share it: ${location.origin}/?logo=${encodeURIComponent(settings.logo)}`);
+  }
 }
 
 // ---------- Clipboard and toast ----------

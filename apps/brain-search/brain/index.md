@@ -4,6 +4,7 @@ Links only. Every note in this brain, grouped by folder. See [AGENTS.md](AGENTS.
 
 ## People
 
+- [Ashley Smith](people/ashley-smith.md)
 - [Jess Trippiedi](people/jess-trippiedi.md)
 - [Lauren Tan](people/lauren-tan.md)
 - [Sam Carlton](people/sam-carlton.md)
@@ -13,6 +14,7 @@ Links only. Every note in this brain, grouped by folder. See [AGENTS.md](AGENTS.
 
 ## Organizations
 
+- [Executive Liaisons](orgs/executive-liaisons.md)
 - [Atlas School](orgs/atlas-school.md)
 - [GDG Tulsa](orgs/gdg-tulsa.md)
 - [Gitwit](orgs/gitwit.md)
@@ -30,6 +32,7 @@ Links only. Every note in this brain, grouped by folder. See [AGENTS.md](AGENTS.
 
 ## Events
 
+- [Northeast Oklahoma AI Transformation Summit (Dec 1, 2026)](events/ne-oklahoma-ai-transformation-summit-2026-12-01.md)
 - [Google Dev × Women+ in Tech: Actual Productivity with AI (Nov 19, 2026)](events/google-dev-x-women-in-tech-2026-11-19.md)
 - [200OK](events/200ok.md)
 - [GDG WordPress: Put Agent Skills to Work (Oct 29, 2026)](events/gdg-wordpress-put-agent-skills-to-work-2026-10-29.md)
@@ -75,6 +78,19 @@ Links only. Every note in this brain, grouped by folder. See [AGENTS.md](AGENTS.
 
 Entries pulled from the [Tulsa Ecosystem Map](https://ecosystem.samcarlton.com/) on 2026-11-18.
 
+- [Watson Institute](ecosystem/watson-institute.md)
+- [Google Data Center Community AI Fellowship](ecosystem/google-ai-fellowship.md)
+- [Google Data Center in Pryor](ecosystem/google-data-center-pryor.md)
+- [ATD Tulsa](ecosystem/atd-tulsa.md)
+- [Northeastern State University](ecosystem/northeastern-state-university.md)
+- [Grow with Google](ecosystem/grow-with-google.md)
+- [Google AI Professional Certificate](ecosystem/google-ai-professional-certificate.md)
+- [Google AI training for small businesses](ecosystem/google-ai-training-for-small-businesses.md)
+- [Oklahoma Department of Libraries Grow with Google](ecosystem/oklahoma-libraries-grow-with-google.md)
+- [Lovable](ecosystem/lovable.md)
+- [Northeast Oklahoma Regional Alliance](ecosystem/northeastern-oklahoma-regional-alliance.md)
+- [Google Educator Groups](ecosystem/google-educator-group-oklahoma.md)
+- [Techlahoma Google Career Certificate Scholarships](ecosystem/techlahoma-google-certificate-scholarships.md)
 - [AI agent](ecosystem/ai-agent.md)
 - [AI literacy](ecosystem/ai-literacy.md)
 - [American Job Centers](ecosystem/american-job-centers.md)
