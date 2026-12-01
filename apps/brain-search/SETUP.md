@@ -23,7 +23,7 @@ If an app can't open links, open the file and paste it instead.
 **Hand off one weekly task** (Gemini):
 
 ```text
-Read https://raw.githubusercontent.com/techlahoma/techlahoma-google-group/main/prompts/make-a-gem.md and walk me through it.
+Read https://raw.githubusercontent.com/techlahoma/techlahoma-google-group/main/prompts/make-a-skill.md and walk me through it.
 The task I want off my plate: ____
 ```
 
