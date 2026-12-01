@@ -122,7 +122,7 @@ function isHostedOrigin(req: Request): boolean {
   if (!origin) return false;
   try {
     const u = new URL(origin);
-    return u.protocol === 'https:' && /^wit-demos(--[a-z0-9-]+)?\.web\.app$/.test(u.hostname);
+    return u.protocol === 'https:' && /^(wit|summit)-demos(--[a-z0-9-]+)?\.web\.app$/.test(u.hostname);
   } catch {
     return false;
   }

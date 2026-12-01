@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Prompts: agent memories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:wght@700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="gbar" aria-label="Demos"><a href="/">All demos</a> <a href="/mail/">Email</a> <a href="/meeting-followups/">Meetings</a> <a href="/agent-memory/" aria-current="page">Memories</a> <a href="/dashboard/">Dashboard</a> <a href="/personal-google/">Personal Google</a> <a href="/skill/">Your turn</a><span class="gbar-right"><a href="https://github.com/techlahoma/techlahoma-google-group" rel="noopener">Source</a></span></nav>
+<header class="mast"><a class="logo" href="/"><span aria-hidden="true"><span class="l-b">A</span><span class="l-r">c</span><span class="l-y">t</span><span class="l-b">u</span><span class="l-g">a</span><span class="l-r">l</span> Productivity with AI</span><span class="vh">Actual Productivity with AI</span></a><p class="event">Techlahoma × AI Summit · Dec 1, 2026</p></header>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All demos</a><span aria-hidden="true"> › </span><a href="/agent-memory/">Agent memories</a><span aria-hidden="true"> › </span><span aria-current="page">PROMPT.md</span></nav>
+<article class="prose"><h1 id="prompts-agent-memories">Prompts: agent memories</h1>
+<ul><li><code>Tease:</code> Four short prompts give an AI agent a memory, prove it reads it, and teach it something new while you watch.</li><li><code>Lede:</code> Prompt A builds a small "brain" of cited Markdown notes from a source pack. Prompt B, in a new conversation, answers a question only the brain can answer. Prompt C saves one sentence as a memory. Prompt D starts your own.</li><li><code>Why it matters:</code> A chat forgets you when you close it. A folder of notes doesn't, and any AI app can read it.</li><li><code>Go deeper:</code> <a href="/agent-memory/README.html">What this demo is</a> · <a href="/agent-memory/questions.html">Recall questions</a> · <a href="/agent-memory/TEST.html">How to check a run</a> · <a href="/agent-memory/expected/">Reference output</a> · <a href="#presenter-script-about-4-minutes">Presenter script</a></li></ul>
+<p>Open this repository in Google Antigravity (or any agent app that can read and write files). The cheapest model is enough: Gemini Flash, Low. If you opened only the <code>demos/agent-memory</code> folder, delete <code>demos/agent-memory/</code> from every path.</p>
+<h2 id="prompt-a-seed-the-brain">Prompt A: seed the brain</h2>
+<div class="code"><div class="code-bar"><span class="code-lang">text</span><button type="button" class="gbtn copy" data-copy><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code>Build me a memory ("brain") that you can read and write. Work only inside demos/agent-memory/. Do not open expected/ or questions.md. Today is 2026-11-19.
+
+1. Copy the starter in one command: cp -R demos/agent-memory/starter demos/agent-memory/brain
+2. Read these 4 files at the same time: demos/agent-memory/brain/AGENTS.md, demos/agent-memory/brain/notes/brainmaxxing.md, demos/agent-memory/sources/public-facts.md, demos/agent-memory/sources/jessica-notes.md
+3. Write these 7 notes inside demos/agent-memory/brain/, in the note format from AGENTS.md. Write all 7 in one batch, not one at a time:
+   events/actual-productivity-with-ai-2026-11-19.md
+   orgs/gdg-tulsa.md
+   orgs/women-plus-in-tech-tulsa.md
+   orgs/techlahoma.md
+   orgs/gitwit.md
+   work/my-team.md
+   work/weekly-open-orders-report.md
+4. Use only facts from the 2 source files, sorted into the note they belong to. Every fact line ends with its source. Add nothing you know from elsewhere. The two work/ notes come from jessica-notes.md: give them sample: true and end each fact with (source: Jessica's notes, sample).
+5. In the same batch, rewrite demos/agent-memory/brain/index.md so every note has a link under its heading.
+6. Do not read the files back. Reply with the list of files you wrote.</code></pre></div>
+<h2 id="prompt-b-prove-it-remembers-paste-in-a-new-conversation">Prompt B: prove it remembers (paste in a NEW conversation)</h2>
+<div class="code"><div class="code-bar"><span class="code-lang">text</span><button type="button" class="gbtn copy" data-copy><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code>Answer from my brain in demos/agent-memory/brain/. Use nothing else you know.
+
+1. First read demos/agent-memory/brain/AGENTS.md and demos/agent-memory/brain/index.md.
+2. Open only the notes the index points to for this question.
+3. Answer in 3 sentences or fewer. After each fact, put the note path in parentheses, like (orgs/gitwit.md). If the brain doesn't say, say so.
+
+Question: Someone on my team is looking for a mentor. Who is it, and which of tonight's host groups offers mentorship?</code></pre></div>
+<p>More questions, with the answers to expect, are in <a href="/agent-memory/questions.html">questions.md</a>.</p>
+<h2 id="prompt-c-capture-a-new-memory">Prompt C: capture a new memory</h2>
+<p>Replace the first sentence with anything said in the room.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">text</span><button type="button" class="gbtn copy" data-copy><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code>Remember that Dolores moved my Weekly Open Orders Report deadline from Friday at 3 PM to Thursday at noon.
+
+Follow the Capture rule in demos/agent-memory/brain/AGENTS.md: search the brain first, update the existing note if there is one, cite it as said by the user on 2026-11-19, and tell me which files changed.</code></pre></div>
+<h2 id="prompt-d-start-your-own-brain">Prompt D: start your own brain</h2>
+<p>Paste this into an agent app that can write files (Antigravity, Gemini CLI, Codex, Claude Code). It asks before it reads or uploads anything.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">text</span><button type="button" class="gbtn copy" data-copy><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code>Start a private memory ("brain") for me, a folder of Markdown notes that you read before answering and write to when you learn something.
+
+1. Ask me where it should live: a folder on this computer (for example ~/Brain), a new PRIVATE GitHub repo, or a Google Drive folder. Never make it public.
+2. Copy the starter from https://github.com/techlahoma/techlahoma-google-group/tree/main/demos/agent-memory/starter into it: AGENTS.md, index.md and notes/brainmaxxing.md. Read AGENTS.md and follow it from now on.
+3. Ask me 5 questions, one at a time: my role, my team, one task I repeat every week, the groups I belong to, and one thing I keep having to re-explain to AI.
+4. Show me the list of notes you plan to write (5 to 8, one topic each) and wait for my yes.
+5. Write them in the brain's note format. Every fact ends with its source: (source: said by the user, today's date) or a link I gave you. Never invent facts, and write nothing about other people beyond what I told you. Leave out passwords, health and money details, and other people's contact details.
+6. Update index.md, then tell me which files you wrote.
+7. Before any upload, push or sync, show me the plan and wait for my yes.</code></pre></div>
+<p>No file access (a browser chat on a work account)? Paste the starter's <a href="/agent-memory/starter/AGENTS.html">AGENTS.md</a> into the chat, answer the same 5 questions, and ask it to reply with each note as text so you can save it yourself.</p>
+<p><strong>Next step, the finale:</strong> <a href="https://github.com/techlahoma/techlahoma-google-group/blob/main/apps/brain-search/PROMPT.md" rel="noopener">apps/brain-search/PROMPT.md</a> grows this same kind of brain from your real files and meetings and puts a search page on top of it that runs only on your computer.</p>
+<h2 id="presenter-script-about-4-minutes">Presenter script (about 4 minutes)</h2>
+<p>Before you start: delete <code>demos/agent-memory/brain/</code> if it exists, set the model to Gemini Flash, Low, and have <code>starter/</code> and <code>sources/</code> visible in the file tree. Prompt A runs one terminal command (<code>cp -R</code>) and writes 8 files, so either let the agent run commands and accept edits without asking, or be ready to click Accept twice.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Time</th><th>Do</th><th>Say</th><th>Point at</th></tr></thead><tbody><tr><td>0:00</td><td>Open <code>sources/public-facts.md</code>, then <code>sources/jessica-notes.md</code></td><td>"Every chat starts from zero. This is what I wish it already knew: tonight's event, the groups behind it, and Jessica's team and weekly report. Jessica is made up. The event facts are real."</td><td>The <code>Source:</code> links, and the FICTIONAL line</td></tr><tr><td>0:30</td><td>Open <code>starter/AGENTS.md</code></td><td>"This one page is the whole trick. Read before you answer. Write down what you learn. Cite it. The idea is Lauren Tan's Brainmaxxing."</td><td>"The loop" section</td></tr><tr><td>0:50</td><td>Paste <strong>Prompt A</strong>. While it runs, watch the file tree</td><td>"One paste. It copies the starter and writes seven notes, one topic each."</td><td>New <code>brain/</code> folders appearing</td></tr><tr><td>1:30</td><td>Open <code>brain/orgs/women-plus-in-tech-tulsa.md</code>, then <code>brain/index.md</code></td><td>"Every line ends with where it came from. If it can't cite it, it doesn't write it."</td><td>A <code>([source](...))</code> at the end of a line</td></tr><tr><td>2:00</td><td>Start a <strong>new conversation</strong>. Paste <strong>Prompt B</strong></td><td>"New chat. It has never seen those sources. Watch what it opens first."</td><td>It reading <code>AGENTS.md</code> and <code>index.md</code>, then the note paths in its answer</td></tr><tr><td>2:40</td><td>Paste <strong>Prompt C</strong> (or type your own "Remember that ..." from the room)</td><td>"Now I teach it something. One sentence."</td><td>The changed line in <code>brain/work/weekly-open-orders-report.md</code></td></tr><tr><td>3:10</td><td>New conversation. Paste Prompt B with question 1 from <code>questions.md</code></td><td>"A brand-new chat already knows the deadline moved to Thursday."</td><td>"Thursday at noon" and the cited path</td></tr><tr><td>3:40</td><td>Show Prompt D</td><td>"Yours takes five questions. Keep it private. And in the finale we put a search page on top of this."</td><td>The link to <code>apps/brain-search/PROMPT.md</code></td></tr></tbody></table></div>
+<p><strong>Fallback.</strong> If Prompt A stalls or writes something odd, open <code>expected/brain/</code> and say "here is one I ran earlier". For recall, paste Prompt B with <code>demos/agent-memory/expected/brain/</code> in place of <code>demos/agent-memory/brain/</code>, or show <code>expected/recall-answer.md</code>. For capture, show <code>expected/brain-after-capture/work/weekly-open-orders-report.md</code> beside <code>expected/brain/work/weekly-open-orders-report.md</code>.</p>
+<p><strong>If someone in the room offers a real fact</strong> ("remember that our next meetup is ..."), type it word for word. The brain's rule is to write only what was said and cite it as said in the room.</p></article><p class="doc-meta"><a href="/agent-memory/PROMPT.md">Plain text</a></p>
+</main>
+<nav class="pager" aria-label="Demos in order"><a class="pg-step" href="/meeting-followups/"><span class="o l-b" aria-hidden="true">Dem</span><span class="num">Previous</span></a><a class="pg" href="/mail/" aria-label="Demo 1: Managing email"><span class="o l-r" aria-hidden="true">o</span><span class="num">1</span></a><a class="pg" href="/meeting-followups/" aria-label="Demo 2: Recap meetings with Granola"><span class="o l-y" aria-hidden="true">o</span><span class="num">2</span></a><span class="pg cur" aria-current="page"><span class="o l-b" aria-hidden="true">o</span><span class="num">3</span></span><a class="pg" href="/dashboard/" aria-label="Demo 4: Dashboard you can check"><span class="o l-g" aria-hidden="true">o</span><span class="num">4</span></a><a class="pg" href="/personal-google/" aria-label="Demo 5: Personal Google"><span class="o l-r" aria-hidden="true">o</span><span class="num">5</span></a><a class="pg-step" href="/dashboard/"><span class="o l-g" aria-hidden="true">s</span><span class="num">Next</span></a></nav>
+<footer class="foot"><p>All sample data is made up. Not affiliated with Google.</p><p>© 2010 - a throwback for GDG Tulsa</p></footer>
+<div class="vh" role="status" aria-live="polite" id="live"></div>
+</body>
+</html>

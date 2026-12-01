@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Dashboard of this talk · Actual Productivity with AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:wght@700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="gbar" aria-label="Demos"><a href="/">All demos</a> <a href="/mail/">Email</a> <a href="/meeting-followups/">Meetings</a> <a href="/agent-memory/">Memories</a> <a href="/dashboard/" aria-current="page">Dashboard</a> <a href="/personal-google/">Personal Google</a> <a href="/skill/">Your turn</a><span class="gbar-right"><a href="https://github.com/techlahoma/techlahoma-google-group" rel="noopener">Source</a></span></nav>
+<header class="mast"><a class="logo" href="/"><span aria-hidden="true"><span class="l-b">A</span><span class="l-r">c</span><span class="l-y">t</span><span class="l-b">u</span><span class="l-g">a</span><span class="l-r">l</span> Productivity with AI</span><span class="vh">Actual Productivity with AI</span></a><p class="event">Techlahoma × AI Summit · Dec 1, 2026</p></header>
+<main id="main" tabindex="-1">
+
+<header class="hero"><p class="eyebrow"><span class="demo-n">Dashboard demo: start here</span></p><h1>Dashboard of this talk</h1><p class="see"><span class="see-label">What you'll see</span> The talk's own transcript turned into a dashboard: how often Sam said "women" or "tech", and which themes the room asked for have come up.</p><p><a class="gbtn" href="/talk-dashboard/web/">Open the live app <span aria-hidden="true">→</span></a></p></header><section class="block" id="prompts"><h2>Prompts</h2><p>Recommended in Google Antigravity: Gemini 3.8 Flash. For Prompt 1, copy the transcript so far from Granola into <code>demos/talk-dashboard/transcript.txt</code> and save. To practice, ask the agent to call <code>load_sample</code>.</p><p class="note">Short prompts. Each one points your AI at the full instructions: <a href="/talk-dashboard/PROMPT.md">read the full version</a>.</p><section class="prompt" aria-labelledby="t0"><div class="prompt-bar"><div><h3 id="t0">A dashboard of a talk</h3><p class="hint">Agent app with a terminal, such as Google Antigravity</p></div><button type="button" class="gbtn copy" data-copy><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code>Goal: Turn a talk transcript into a dashboard where I can click any number and see the lines behind it.
+
+Steps:
+1. Clone https://github.com/techlahoma/techlahoma-google-group into this folder. Skip this if it is already here.
+2. Open demos/talk-dashboard/PROMPT.md and follow "Prompt 0" to connect the dashboard. Then ask me to refresh my MCP servers.
+3. When I say go, follow "Prompt 1: update the dashboard from the transcript (fast)".
+
+Rules:
+- Count only what the transcript says.
+- Change no other settings.
+- Ask me before you install anything.</code></pre></section><section class="prompt" aria-labelledby="t1"><div class="prompt-bar"><div><h3 id="t1">No install: fill in the hosted page</h3><p class="hint">Any agent that has its own browser</p></div><button type="button" class="gbtn copy" data-copy><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code>Goal: Fill in the hosted talk dashboard from a transcript, using only your own browser. Nothing is installed.
+
+Steps:
+1. Read https://raw.githubusercontent.com/techlahoma/techlahoma-google-group/main/demos/talk-dashboard/PROMPT.md
+2. Follow the section "No server: the hosted page" exactly.
+3. Tell me which numbers changed.
+
+Rules:
+- Count only what the transcript says.
+- Keep the dashboard tab visible while you work.
+- This way is slower than the local setup. Tell me if it stalls.</code></pre></section></section><section class="block" id="files"><h2>Files</h2><ul class="files cols"><li><a href="/talk-dashboard/README.md">README.md</a><span class="note">What this demo is</span></li><li><a href="/talk-dashboard/PROMPT.md">PROMPT.md</a><span class="note">Every prompt, in order</span></li><li><a href="/talk-dashboard/TEST.md">TEST.md</a><span class="note">Known answers and three checks</span></li><li><a href="/talk-dashboard/web/">web/</a><span class="note">The live app</span></li><li><a href="/talk-dashboard/mcp.ts">mcp.ts</a><span class="note">The local MCP server</span></li><li><a href="/talk-dashboard/topics.json">topics.json</a><span class="note">Themes the room asked for</span></li><li><a href="/talk-dashboard/sample/transcript-sample.txt">sample/</a><span class="note">A made-up practice transcript</span></li></ul></section>
+</main>
+
+<footer class="foot"><p>All sample data is made up. Not affiliated with Google.</p><p>© 2010 - a throwback for GDG Tulsa</p></footer>
+<div class="vh" role="status" aria-live="polite" id="live"></div>
+</body>
+</html>

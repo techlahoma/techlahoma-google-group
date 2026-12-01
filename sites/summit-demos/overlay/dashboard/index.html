@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Dashboard you can check · Actual Productivity with AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:wght@700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="gbar" aria-label="Demos"><a href="/">All demos</a> <a href="/mail/">Email</a> <a href="/meeting-followups/">Meetings</a> <a href="/agent-memory/">Memories</a> <a href="/dashboard/" aria-current="page">Dashboard</a> <a href="/personal-google/">Personal Google</a> <a href="/skill/">Your turn</a><span class="gbar-right"><a href="https://github.com/techlahoma/techlahoma-google-group" rel="noopener">Source</a></span></nav>
+<header class="mast"><a class="logo" href="/"><span aria-hidden="true"><span class="l-b">A</span><span class="l-r">c</span><span class="l-y">t</span><span class="l-b">u</span><span class="l-g">a</span><span class="l-r">l</span> Productivity with AI</span><span class="vh">Actual Productivity with AI</span></a><p class="event">Techlahoma × AI Summit · Dec 1, 2026</p></header>
+<main id="main" tabindex="-1">
+
+<header class="hero"><p class="eyebrow"><span class="demo-n">Demo 4 of 5</span><span class="meter big" role="img" aria-label="Novelty 7 out of 10"><span class="pips" aria-hidden="true"><i class="pip on" style="--i:1"></i><i class="pip on" style="--i:2"></i><i class="pip on" style="--i:3"></i><i class="pip on" style="--i:4"></i><i class="pip on" style="--i:5"></i><i class="pip on" style="--i:6"></i><i class="pip on" style="--i:7"></i><i class="pip" style="--i:8"></i><i class="pip" style="--i:9"></i><i class="pip" style="--i:10"></i></span><span class="score" aria-hidden="true"><b>7</b>/10</span><span class="meter-cap" aria-hidden="true">novelty</span></span></p><h1>Dashboard you can check</h1><p class="see"><span class="see-label">What you'll see</span> The same ticket export asked badly and asked well, then three numbers you check yourself.</p></header><section class="block" id="talk"><h2>First example: a dashboard of this talk, built live</h2><p>We build this one during the talk. Antigravity takes the transcript so far and updates a dashboard open in the browser: how often Sam said "women" or "tech", and which themes the room asked for have come up. Every number is counted by code, and you can click it to see the lines behind it. Then the same idea carries into the ticket export below.</p><p>Save the transcript so far into <code>demos/talk-dashboard/transcript.txt</code>, or ask the agent to call <code>load_sample</code> to practice. <a href="/talk-dashboard/web/">Open the hosted dashboard</a> · <a href="/talk-dashboard/">all of its prompts and files</a></p><p class="note">Short prompts. Each one points your AI at the full instructions: <a href="/talk-dashboard/PROMPT.md">read the full version</a>.</p><section class="prompt" aria-labelledby="t0"><div class="prompt-bar"><div><h3 id="t0">A dashboard of a talk</h3><p class="hint">Agent app with a terminal, such as Google Antigravity</p></div><button type="button" class="gbtn copy" data-copy><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code>Goal: Turn a talk transcript into a dashboard where I can click any number and see the lines behind it.
+
+Steps:
+1. Clone https://github.com/techlahoma/techlahoma-google-group into this folder. Skip this if it is already here.
+2. Open demos/talk-dashboard/PROMPT.md and follow "Prompt 0" to connect the dashboard. Then ask me to refresh my MCP servers.
+3. When I say go, follow "Prompt 1: update the dashboard from the transcript (fast)".
+
+Rules:
+- Count only what the transcript says.
+- Change no other settings.
+- Ask me before you install anything.</code></pre></section></section><section class="block" id="skill"><h2>Take it with you: the checkable-dashboard skill</h2><p>The method on this page is packaged as an agent skill. It makes the AI write the brief, profile the data, compute every number from the rows, and hand you three checks to run.</p><section class="prompt" aria-labelledby="sk0"><div class="prompt-bar"><div><h3 id="sk0">Install in Antigravity, Claude Code, or Codex (in your project folder)</h3></div><button type="button" class="gbtn copy" data-copy><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code>npx skills add techlahoma/techlahoma-google-group --skill checkable-dashboard -a antigravity -a claude-code -a codex</code></pre></section><p>No terminal? Open the <a href="https://raw.githubusercontent.com/techlahoma/techlahoma-google-group/main/.agents/skills/checkable-dashboard/SKILL.md">skill file</a>, copy all of it, and paste it into a new Gemini, ChatGPT, or Claude chat under the line "Follow these instructions for this whole chat." Then ask: "Use the checkable-dashboard skill to build a dashboard from this export." Start with made-up data.</p></section><section class="block"><h2>Reference output</h2><div class="shots"><a class="shot" href="/dashboard/expected/lazy-dashboard.html"><span class="shot-frame"><img src="/dashboard/expected/lazy-dashboard.png" alt="" loading="lazy"></span><span class="shot-label">Before: the lazy prompt<span aria-hidden="true"> →</span></span></a><a class="shot" href="/dashboard/expected/dashboard.html"><span class="shot-frame"><img src="/dashboard/expected/dashboard.png" alt="" loading="lazy"></span><span class="shot-label">After: the brief<span aria-hidden="true"> →</span></span></a></div></section><section class="block" id="prompts"><h2>Second example: the ticket export</h2><p class="note">Short prompts. Each one points your AI at the full instructions: <a href="/dashboard/PROMPT.html">read the full version</a>.</p><section class="prompt" aria-labelledby="p0"><div class="prompt-bar"><div><h3 id="p0">The ticket export: a dashboard you can check</h3><p class="hint">Agent app with a terminal, such as Google Antigravity</p></div><button type="button" class="gbtn copy" data-copy><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code>Goal: Build a dashboard from a made-up ticket export, with every number worked out from the rows so I can check it.
+
+Steps:
+1. Clone https://github.com/techlahoma/techlahoma-google-group into this folder. Skip this if it is already here.
+2. Open demos/dashboard/PROMPT.md and follow "Step 3: Prompt A, the brief" exactly.
+3. Give me three numbers to check by hand, and tell me how.
+
+Rules:
+- Never invent a number.
+- Say what one row of the data means.
+- Do not open the expected folder.</code></pre></section><section class="prompt" aria-labelledby="p1"><div class="prompt-bar"><div><h3 id="p1">Now on your own data</h3><p class="hint">Any chat: Gemini, ChatGPT, or Claude</p></div><button type="button" class="gbtn copy" data-copy><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code>Goal: Build a dashboard from my own export that I can check before I share it.
+
+Steps:
+1. Read https://raw.githubusercontent.com/techlahoma/techlahoma-google-group/main/demos/dashboard/PROMPT.md
+2. Follow "Prompt B: now on your own stuff", the part called "In a browser chat".
+3. Give me three checks to run before I trust it.
+
+Rules:
+- Remind me to remove names, emails, and customer details before I paste anything.
+- Work out every number from the rows. Never invent one.</code></pre></section></section><section class="block" id="files"><h2>Files</h2><ul class="files cols"><li><a href="/dashboard/README.html">README.md</a><span class="note">What this demo is</span></li><li><a href="/dashboard/PROMPT.html">PROMPT.md</a><span class="note">Every prompt, in order</span></li><li><a href="/dashboard/TEST.html">TEST.md</a><span class="note">Answer key and checks</span></li><li><a href="/dashboard/sample/">sample/</a><span class="note">The made-up input files</span></li><li><a href="/dashboard/expected/">expected/</a><span class="note">Reference output</span></li><li><a href="/dashboard/UX-REVIEW.html">UX-REVIEW.md</a></li><li><a href="/dashboard/check.ts">check.ts</a></li></ul></section>
+</main>
+<nav class="pager" aria-label="Demos in order"><a class="pg-step" href="/agent-memory/"><span class="o l-b" aria-hidden="true">Dem</span><span class="num">Previous</span></a><a class="pg" href="/mail/" aria-label="Demo 1: Managing email"><span class="o l-r" aria-hidden="true">o</span><span class="num">1</span></a><a class="pg" href="/meeting-followups/" aria-label="Demo 2: Recap meetings with Granola"><span class="o l-y" aria-hidden="true">o</span><span class="num">2</span></a><a class="pg" href="/agent-memory/" aria-label="Demo 3: Agent memories"><span class="o l-b" aria-hidden="true">o</span><span class="num">3</span></a><span class="pg cur" aria-current="page"><span class="o l-g" aria-hidden="true">o</span><span class="num">4</span></span><a class="pg" href="/personal-google/" aria-label="Demo 5: Personal Google"><span class="o l-r" aria-hidden="true">o</span><span class="num">5</span></a><a class="pg-step" href="/personal-google/"><span class="o l-g" aria-hidden="true">s</span><span class="num">Next</span></a></nav>
+<footer class="foot"><p>All sample data is made up. Not affiliated with Google.</p><p>© 2010 - a throwback for GDG Tulsa</p></footer>
+<div class="vh" role="status" aria-live="polite" id="live"></div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Rules for the meeting follow-ups demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:wght@700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="gbar" aria-label="Demos"><a href="/">All demos</a> <a href="/mail/">Email</a> <a href="/meeting-followups/" aria-current="page">Meetings</a> <a href="/agent-memory/">Memories</a> <a href="/dashboard/">Dashboard</a> <a href="/personal-google/">Personal Google</a> <a href="/skill/">Your turn</a><span class="gbar-right"><a href="https://github.com/techlahoma/techlahoma-google-group" rel="noopener">Source</a></span></nav>
+<header class="mast"><a class="logo" href="/"><span aria-hidden="true"><span class="l-b">A</span><span class="l-r">c</span><span class="l-y">t</span><span class="l-b">u</span><span class="l-g">a</span><span class="l-r">l</span> Productivity with AI</span><span class="vh">Actual Productivity with AI</span></a><p class="event">Techlahoma × AI Summit · Dec 1, 2026</p></header>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All demos</a><span aria-hidden="true"> › </span><a href="/meeting-followups/">Recap meetings with Granola</a><span aria-hidden="true"> › </span><span aria-current="page">RULES.md</span></nav>
+<article class="prose"><h1 id="rules-for-the-meeting-follow-ups-demo">Rules for the meeting follow-ups demo</h1>
+<ul><li><code>Tease:</code> The output format for this demo: where the files go and what each one looks like.</li><li><code>Lede:</code> The method is Sam's <a href="https://github.com/ThatGuySam/skills/blob/main/skills/sams-action-items/SKILL.md" rel="noopener">action-items skill</a>. That skill answers in chat unless you ask for files. This demo asks for files, and this page says exactly which ones.</li><li><code>Why it matters:</code> A fixed format lets a small, cheap model get it right and lets a person check the result in two minutes.</li><li><code>Go deeper:</code> <a href="/meeting-followups/PROMPT.html">Prompts</a> · <a href="/meeting-followups/TEST.html">How to check a run</a> · <a href="/meeting-followups/expected/">Reference output</a></li></ul>
+<h2 id="the-rules">The rules</h2>
+<ol><li><strong>Only what the source says.</strong> Every action item must come from words in the meeting file. Do not add tasks, people, dates, amounts, or email addresses that are not written there.</li><li><strong>Unclear stays unclear.</strong> Do not guess.<ul><li>Nobody clearly took the task: write <code>OWNER UNCLEAR</code>. If the source names the candidates, add them: <code>OWNER UNCLEAR (Dana Whitfield or Keiko Sandoval)</code>.</li><li>No date, or only a vague one ("soon", "early next week"): write <code>DATE UNCLEAR</code> and put the source's own words after it: <code>DATE UNCLEAR (said &quot;soon&quot;)</code>.</li></ul></li><li><strong>Real dates.</strong> Turn "Friday" or "tomorrow" into a date, counting from the meeting date. Write dates as <code>Fri Nov 20</code>.</li><li><strong>A later correction wins.</strong> If a later message changes a decision, an owner, or a date, use the new version. Mark the row 🔁 and add the old value in parentheses: <code>(was Fri Nov 20)</code>. Never show the old value as the current one.</li><li><strong>Some things are not action items:</strong> things finished during the meeting, things someone took back, ideas for later, things the group decided not to do, and small talk. List them under "Not action items" so the reader can see they were considered.</li><li><strong>Never send.</strong> Emails are draft files. Do not send, post, schedule, or create tasks anywhere.</li></ol>
+<h2 id="file-1-one-action-list-per-meeting">File 1: one action list per meeting</h2>
+<p>Use exactly this layout. Replace the text in angle brackets.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">markdown</span><button type="button" class="gbtn copy" data-copy><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code># Who does what by when: &lt;meeting name&gt; (&lt;meeting date&gt;)
+</code></pre></div>
+<p>&lt;meeting name&gt; · &lt;meeting date&gt; ├── 1. ✅ &lt;owner full name&gt;: &lt;what they will do&gt; · by &lt;Fri Nov 20&gt; ├── 2. ❓ OWNER UNCLEAR: &lt;what needs doing&gt; · DATE UNCLEAR └── 3. 🔁 &lt;owner full name&gt;: &lt;what they will do&gt; · by &lt;Tue Dec 1&gt; (was &lt;Fri Nov 20&gt;)</p>
+<div class="code"><div class="code-bar"><span class="code-lang">text</span><button type="button" class="gbtn copy" data-copy><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code>
+## Where each line came from
+
+1. "&lt;exact words copied from the source&gt;" (sample/&lt;file name&gt;)
+2. "&lt;exact words copied from the source&gt;" (sample/&lt;file name&gt;)
+3. "&lt;exact words copied from the source&gt;" (sample/&lt;file name&gt;)
+
+## Decisions
+
+- &lt;decision, in its corrected form if a later message changed it. Write "None stated." if there are none.&gt;
+
+## Open questions
+
+- &lt;a fact the notes say is unknown or disputed. Write "None." if there are none.&gt;
+
+## Not action items
+
+- &lt;thing that was said but is not an action&gt;: &lt;why: done in the meeting, taken back, idea for later, decided not to&gt;</code></pre></div>
+<p>Row rules:</p>
+<ul><li>One row per action. Number the rows 1, 2, 3 and so on.</li><li>Start each row with one marker: ✅ owner and date are both clear, ❓ the owner or the date is unclear, 🔁 a later message changed this row.</li><li>Every row has an owner (a full name, or <code>OWNER UNCLEAR</code>) and a date (like <code>Fri Nov 20</code>, or <code>DATE UNCLEAR</code>).</li><li>Under "Where each line came from", the number matches the row number. Copy 4 to 20 words from the source exactly, typos and "um" included, inside straight double quotes. Do not tidy the words. If a later message changed the row, quote the later message.</li><li>The block between the ```text fences is the part a person copies into a chat or an email.</li></ul>
+<h2 id="file-2-one-follow-up-email-draft-per-meeting">File 2: one follow-up email draft per meeting</h2>
+<div class="code"><div class="code-bar"><span class="code-lang">markdown</span><button type="button" class="gbtn copy" data-copy><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code>**Draft. Not sent.**
+
+From: &lt;name&gt;
+To: &lt;addresses&gt;
+Subject: &lt;subject&gt;
+
+&lt;body&gt;</code></pre></div>
+<ul><li>From: the person who ran the meeting or took the notes.</li><li>To: the other people in the meeting. Use only addresses listed in <code>sample/people.md</code>. If a person has no listed address, write their name only.</li><li>Body: under 200 words, plain and friendly. List who does what by when, using the action list you already wrote. Turn every <code>OWNER UNCLEAR</code>, <code>DATE UNCLEAR</code>, and open question into a direct question to the group.</li><li>Do not promise anything the meeting did not promise. Do not state an unconfirmed number as a fact.</li><li>If a later message corrected the meeting, the email gives the corrected plan and says clearly what changed.</li></ul>
+<h2 id="file-3-one-persons-week">File 3: one person's week</h2>
+<div class="code"><div class="code-bar"><span class="code-lang">markdown</span><button type="button" class="gbtn copy" data-copy><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code># &lt;full name&gt;: my action items, &lt;Mon Nov 16&gt; to &lt;Sun Nov 22&gt;
+</code></pre></div>
+<p>&lt;full name&gt; · week of &lt;Mon Nov 16&gt; ├── 📅 Due this week │   ├── &lt;Tue Nov 17&gt; · &lt;action&gt; (&lt;meeting name&gt;) │   └── &lt;Fri Nov 20&gt; · &lt;action&gt; (&lt;meeting name&gt;) ├── ⏭️ Coming later │   └── &lt;Tue Dec 1&gt; · &lt;action&gt; (&lt;meeting name&gt;) ├── ❓ No date yet, or might be mine │   └── &lt;action&gt; · &lt;DATE UNCLEAR or OWNER UNCLEAR, with the reason&gt; (&lt;meeting name&gt;) └── ⏳ Waiting on others └── &lt;other person&gt;: &lt;what they owe this person&gt; · &lt;date or DATE UNCLEAR&gt; (&lt;meeting name&gt;)</p>
+<div class="code"><div class="code-bar"><span class="code-lang">text</span><button type="button" class="gbtn copy" data-copy><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code>
+## Heads up
+
+- &lt;anything moved by a later correction, or an open question that blocks one of the items&gt;</code></pre></div>
+<ul><li>"Due this week" holds only this person's items with a date inside the week, earliest first.</li><li>An item that a later message moved goes under its new date, with <code>(was &lt;old date&gt;)</code>. It must not appear under its old date.</li><li>"No date yet, or might be mine" holds this person's items marked <code>DATE UNCLEAR</code>, plus <code>OWNER UNCLEAR</code> items where this person is a named candidate or wrote the note.</li><li>Do not mark anything as done. The notes don't say what has been finished since.</li></ul>
+<h2 id="for-the-bundled-sample">For the bundled sample</h2>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Meeting</th><th>Action list</th><th>Email draft</th><th>Email is from</th></tr></thead><tbody><tr><td>Pantry dinner committee</td><td><code>output/01-pantry-dinner-actions.md</code></td><td><code>output/emails/01-pantry-dinner-email.md</code></td><td>Roz Baptiste</td></tr><tr><td>Fernbrook Dental call</td><td><code>output/02-fernbrook-call-actions.md</code></td><td><code>output/emails/02-fernbrook-call-email.md</code></td><td>Dana Whitfield</td></tr><tr><td>Reorder portal status</td><td><code>output/03-portal-status-actions.md</code></td><td><code>output/emails/03-portal-status-email.md</code></td><td>Imani Fofanah</td></tr></tbody></table></div>
+<ul><li>The week view is <code>output/dana-this-week.md</code>, for Dana Whitfield, Monday, November 16 through Sunday, November 22, 2026.</li><li>In <code>sample/02-fernbrook-call-notes.md</code>, "me" is Dana Whitfield. She typed the notes.</li><li><code>sample/followup-message.md</code> was sent after meeting 3. Where the two disagree, the message wins.</li></ul></article><p class="doc-meta"><a href="/meeting-followups/RULES.md">Plain text</a></p>
+</main>
+<nav class="pager" aria-label="Demos in order"><a class="pg-step" href="/mail/"><span class="o l-b" aria-hidden="true">Dem</span><span class="num">Previous</span></a><a class="pg" href="/mail/" aria-label="Demo 1: Managing email"><span class="o l-r" aria-hidden="true">o</span><span class="num">1</span></a><span class="pg cur" aria-current="page"><span class="o l-y" aria-hidden="true">o</span><span class="num">2</span></span><a class="pg" href="/agent-memory/" aria-label="Demo 3: Agent memories"><span class="o l-b" aria-hidden="true">o</span><span class="num">3</span></a><a class="pg" href="/dashboard/" aria-label="Demo 4: Dashboard you can check"><span class="o l-g" aria-hidden="true">o</span><span class="num">4</span></a><a class="pg" href="/personal-google/" aria-label="Demo 5: Personal Google"><span class="o l-r" aria-hidden="true">o</span><span class="num">5</span></a><a class="pg-step" href="/agent-memory/"><span class="o l-g" aria-hidden="true">s</span><span class="num">Next</span></a></nav>
+<footer class="foot"><p>All sample data is made up. Not affiliated with Google.</p><p>© 2010 - a throwback for GDG Tulsa</p></footer>
+<div class="vh" role="status" aria-live="polite" id="live"></div>
+</body>
+</html>

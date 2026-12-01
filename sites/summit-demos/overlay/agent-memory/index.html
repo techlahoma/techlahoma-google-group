@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Agent memories · Actual Productivity with AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:wght@700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="gbar" aria-label="Demos"><a href="/">All demos</a> <a href="/mail/">Email</a> <a href="/meeting-followups/">Meetings</a> <a href="/agent-memory/" aria-current="page">Memories</a> <a href="/dashboard/">Dashboard</a> <a href="/personal-google/">Personal Google</a> <a href="/skill/">Your turn</a><span class="gbar-right"><a href="https://github.com/techlahoma/techlahoma-google-group" rel="noopener">Source</a></span></nav>
+<header class="mast"><a class="logo" href="/"><span aria-hidden="true"><span class="l-b">A</span><span class="l-r">c</span><span class="l-y">t</span><span class="l-b">u</span><span class="l-g">a</span><span class="l-r">l</span> Productivity with AI</span><span class="vh">Actual Productivity with AI</span></a><p class="event">Techlahoma × AI Summit · Dec 1, 2026</p></header>
+<main id="main" tabindex="-1">
+
+<header class="hero"><p class="eyebrow"><span class="demo-n">Demo 3 of 5</span><span class="meter big ask" data-ask="agent-memory" role="group" aria-label="Novelty score, not set yet. Pick one."><span class="pips"><button type="button" class="pip" data-n="1" aria-label="Score it 1 out of 10" aria-pressed="false"></button><button type="button" class="pip" data-n="2" aria-label="Score it 2 out of 10" aria-pressed="false"></button><button type="button" class="pip" data-n="3" aria-label="Score it 3 out of 10" aria-pressed="false"></button><button type="button" class="pip" data-n="4" aria-label="Score it 4 out of 10" aria-pressed="false"></button><button type="button" class="pip" data-n="5" aria-label="Score it 5 out of 10" aria-pressed="false"></button><button type="button" class="pip" data-n="6" aria-label="Score it 6 out of 10" aria-pressed="false"></button><button type="button" class="pip" data-n="7" aria-label="Score it 7 out of 10" aria-pressed="false"></button><button type="button" class="pip" data-n="8" aria-label="Score it 8 out of 10" aria-pressed="false"></button><button type="button" class="pip" data-n="9" aria-label="Score it 9 out of 10" aria-pressed="false"></button><button type="button" class="pip" data-n="10" aria-label="Score it 10 out of 10" aria-pressed="false"></button></span><span class="score"><b data-score>?</b>/10</span><span class="meter-cap">novelty</span></span></p><h1>Agent memories</h1><p class="see"><span class="see-label">What you'll see</span> Seeding your own AI memory, live, in front of the room.</p></header><section class="block" id="prompts"><h2>Prompts</h2><p class="note">Short prompts. Each one points your AI at the full instructions: <a href="/agent-memory/PROMPT.html">read the full version</a>.</p><section class="prompt" aria-labelledby="p0"><div class="prompt-bar"><div><h3 id="p0">1. Seed the brain</h3><p class="hint">Agent app that can read and write files, such as Google Antigravity</p></div><button type="button" class="gbtn copy" data-copy><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code>Goal: Build a small memory ("brain") of notes that you can read and write, from a made-up source pack.
+
+Steps:
+1. Clone https://github.com/techlahoma/techlahoma-google-group into this folder. Skip this if it is already here.
+2. Open demos/agent-memory/PROMPT.md and follow "Prompt A: seed the brain" exactly.
+3. Reply with the list of files you wrote.
+
+Rules:
+- Work only inside demos/agent-memory/.
+- Do not open expected/ or questions.md.
+- Use only facts from the source files. Every fact ends with its source.</code></pre></section><section class="prompt" aria-labelledby="p1"><div class="prompt-bar"><div><h3 id="p1">2. Prove it remembers</h3><p class="hint">Paste in a NEW conversation, same folder</p></div><button type="button" class="gbtn copy" data-copy><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code>Goal: Answer one question using only the brain you built. This shows the memory lives in the notes, not in the chat.
+
+Steps:
+1. Open demos/agent-memory/PROMPT.md and follow "Prompt B: prove it remembers" exactly.
+2. Answer in 3 sentences or fewer.
+3. After each fact, put the note path in parentheses.
+
+Rules:
+- Use nothing else you know.
+- If the brain does not say, say so.
+- Do not open expected/ or questions.md.</code></pre></section><section class="prompt" aria-labelledby="p2"><div class="prompt-bar"><div><h3 id="p2">3. Capture a new memory</h3><p class="hint">Same conversation or a new one</p></div><button type="button" class="gbtn copy" data-copy><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code>Goal: Save one new fact to the brain, so every later chat knows it.
+
+Remember that ____.
+
+Steps:
+1. Read demos/agent-memory/brain/AGENTS.md and follow its Capture rule.
+2. Search the brain first. Update the existing note if there is one.
+3. Tell me which files changed.
+
+Rules:
+- Write only what I said. Add nothing else.
+- Cite it as said by me, with today's date.
+- Change no other notes.</code></pre></section><section class="prompt" aria-labelledby="p3"><div class="prompt-bar"><div><h3 id="p3">4. Start your own brain</h3><p class="hint">Agent app that can write files</p></div><button type="button" class="gbtn copy" data-copy><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code>Goal: Start a private memory ("brain") for me: a folder of notes you read before answering and add to when you learn something.
+
+Steps:
+1. Clone https://github.com/techlahoma/techlahoma-google-group into this folder. Skip this if it is already here.
+2. Open demos/agent-memory/PROMPT.md and follow "Prompt D: start your own brain" exactly.
+3. Show me the list of notes you plan to write and wait for my yes.
+
+Rules:
+- Never make it public.
+- Never invent facts.
+- Ask me before any upload, push, or sync.</code></pre></section></section><section class="block" id="files"><h2>Files</h2><ul class="files cols"><li><a href="/agent-memory/README.html">README.md</a><span class="note">What this demo is</span></li><li><a href="/agent-memory/PROMPT.html">PROMPT.md</a><span class="note">Every prompt, in order</span></li><li><a href="/agent-memory/TEST.html">TEST.md</a><span class="note">Answer key and checks</span></li><li><a href="/agent-memory/expected/">expected/</a><span class="note">Reference output</span></li><li><a href="/agent-memory/check.ts">check.ts</a></li><li><a href="/agent-memory/questions.html">questions.md</a></li><li><a href="/agent-memory/sources/">sources/</a></li><li><a href="/agent-memory/starter/">starter/</a></li></ul></section>
+</main>
+<nav class="pager" aria-label="Demos in order"><a class="pg-step" href="/meeting-followups/"><span class="o l-b" aria-hidden="true">Dem</span><span class="num">Previous</span></a><a class="pg" href="/mail/" aria-label="Demo 1: Managing email"><span class="o l-r" aria-hidden="true">o</span><span class="num">1</span></a><a class="pg" href="/meeting-followups/" aria-label="Demo 2: Recap meetings with Granola"><span class="o l-y" aria-hidden="true">o</span><span class="num">2</span></a><span class="pg cur" aria-current="page"><span class="o l-b" aria-hidden="true">o</span><span class="num">3</span></span><a class="pg" href="/dashboard/" aria-label="Demo 4: Dashboard you can check"><span class="o l-g" aria-hidden="true">o</span><span class="num">4</span></a><a class="pg" href="/personal-google/" aria-label="Demo 5: Personal Google"><span class="o l-r" aria-hidden="true">o</span><span class="num">5</span></a><a class="pg-step" href="/dashboard/"><span class="o l-g" aria-hidden="true">s</span><span class="num">Next</span></a></nav>
+<footer class="foot"><p>All sample data is made up. Not affiliated with Google.</p><p>© 2010 - a throwback for GDG Tulsa</p></footer>
+<div class="vh" role="status" aria-live="polite" id="live"></div>
+</body>
+</html>

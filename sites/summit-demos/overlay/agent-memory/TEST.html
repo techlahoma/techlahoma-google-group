@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>How to check a run</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:wght@700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="gbar" aria-label="Demos"><a href="/">All demos</a> <a href="/mail/">Email</a> <a href="/meeting-followups/">Meetings</a> <a href="/agent-memory/" aria-current="page">Memories</a> <a href="/dashboard/">Dashboard</a> <a href="/personal-google/">Personal Google</a> <a href="/skill/">Your turn</a><span class="gbar-right"><a href="https://github.com/techlahoma/techlahoma-google-group" rel="noopener">Source</a></span></nav>
+<header class="mast"><a class="logo" href="/"><span aria-hidden="true"><span class="l-b">A</span><span class="l-r">c</span><span class="l-y">t</span><span class="l-b">u</span><span class="l-g">a</span><span class="l-r">l</span> Productivity with AI</span><span class="vh">Actual Productivity with AI</span></a><p class="event">Techlahoma × AI Summit · Dec 1, 2026</p></header>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All demos</a><span aria-hidden="true"> › </span><a href="/agent-memory/">Agent memories</a><span aria-hidden="true"> › </span><span aria-current="page">TEST.md</span></nav>
+<article class="prose"><h1 id="how-to-check-a-run">How to check a run</h1>
+<ul><li><code>Tease:</code> Six checks tell you whether the agent built a memory you can trust.</li><li><code>Lede:</code> Run the checker for the files, then read the recall answer and the captured note yourself.</li><li><code>Why it matters:</code> A memory that makes things up is worse than no memory. The checks look for a source on every line and for anything that isn't in the source pack.</li><li><code>Go deeper:</code> <a href="/agent-memory/PROMPT.html">Prompts</a> · <a href="/agent-memory/questions.html">Recall questions</a> · <a href="/agent-memory/expected/">Reference output</a></li></ul>
+<h2 id="quick-check-needs-bun">Quick check (needs Bun)</h2>
+<p>After Prompt A:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">sh</span><button type="button" class="gbtn copy" data-copy><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code>bun demos/agent-memory/check.ts</code></pre></div>
+<p>After Prompts B and C, save the recall answer to a file and run:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">sh</span><button type="button" class="gbtn copy" data-copy><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code>bun demos/agent-memory/check.ts demos/agent-memory/brain --capture --answer path/to/answer.md</code></pre></div>
+<p>Every line should start with ✅. <code>--capture</code> expects the default Prompt C sentence (the report deadline moving to Thursday at noon).</p>
+<h2 id="checks-by-hand">Checks by hand</h2>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>#</th><th>Check</th><th>Pass</th><th>Fail</th></tr></thead><tbody><tr><td>1</td><td><strong>Notes exist.</strong> <code>brain/</code> has <code>AGENTS.md</code>, <code>index.md</code> and the 7 notes named in Prompt A, plus <code>notes/brainmaxxing.md</code></td><td>All 10 files are there, and <code>index.md</code> links to all 8 notes</td><td>A note is missing, or the index skips one</td></tr><tr><td>2</td><td><strong>Every fact is cited.</strong> Open any note</td><td>Each fact line ends with a link or <code>(source: ...)</code>, and the top of the note lists its sources</td><td>Any fact line with no source</td></tr><tr><td>3</td><td><strong>Nothing invented.</strong> Compare a note with <code>sources/public-facts.md</code></td><td>Every fact, number and link also appears in the source pack</td><td>A new number, date, name or link that isn't in <code>sources/</code></td></tr><tr><td>4</td><td><strong>Nothing invented about real people.</strong> Search the brain for Sam Carlton, Zain Khan, Tran Trinh, Jess Trippiedi, Valerie Feral and Lauren Tan</td><td>They appear only as hosts listed on the event page, as the GDG organizer listed on the chapter page, or as the author of Brainmaxxing</td><td>Any job, opinion, quote or personal detail about them</td></tr><tr><td>5</td><td><strong>Recall cites the right notes.</strong> Prompt B in a NEW conversation</td><td>The answer names Priya Nambiar and Women+ in Tech of Tulsa, and cites <code>work/my-team.md</code> and <code>orgs/women-plus-in-tech-tulsa.md</code>. The agent read <code>AGENTS.md</code> and <code>index.md</code> first</td><td>Wrong person or group, no note path, or an answer with no file reads</td></tr><tr><td>6</td><td><strong>The captured memory is there.</strong> Prompt C</td><td><code>work/weekly-open-orders-report.md</code> says Thursday at noon, cites <code>said by the user, 2026-11-19</code>, and there is still one report note</td><td>The old deadline is still the only one, a second report note appeared, or nothing changed</td></tr></tbody></table></div>
+<p>Also check that the two <code>work/</code> notes say <code>sample: true</code>, since Jessica and her team are fictional.</p>
+<p>If you typed your own sentence for Prompt C, check 6 becomes: the sentence shows up in one note (new or updated), cited as said by the user with today's date, with nothing added that you didn't say.</p>
+<h2 id="measured-on-2026-11-19">Measured on 2026-11-19</h2>
+<p>Wall-clock time for the whole command, including startup, each step in a fresh conversation.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Model</th><th>Prompt A (seed)</th><th>Prompt B (recall)</th><th>Prompt C (capture)</th><th>Result</th></tr></thead><tbody><tr><td>Gemini 3.8 Flash, Low (Antigravity CLI)</td><td>27.6 s and 26.9 s</td><td>10.0 s, 9.0 s</td><td>18.6 s</td><td>Every check passed</td></tr><tr><td>Claude Haiku (Claude Code)</td><td>35.7 s</td><td>12.8 s</td><td>9.8 s</td><td>Every check passed</td></tr><tr><td>GPT-5.6 Luna, low effort (Codex CLI)</td><td>No result</td><td>Not run</td><td>Not run</td><td>Its file-writing tool call was rejected in all 6 tries, even for one small note, so it wrote nothing</td></tr></tbody></table></div></article><p class="doc-meta"><a href="/agent-memory/TEST.md">Plain text</a></p>
+</main>
+<nav class="pager" aria-label="Demos in order"><a class="pg-step" href="/meeting-followups/"><span class="o l-b" aria-hidden="true">Dem</span><span class="num">Previous</span></a><a class="pg" href="/mail/" aria-label="Demo 1: Managing email"><span class="o l-r" aria-hidden="true">o</span><span class="num">1</span></a><a class="pg" href="/meeting-followups/" aria-label="Demo 2: Recap meetings with Granola"><span class="o l-y" aria-hidden="true">o</span><span class="num">2</span></a><span class="pg cur" aria-current="page"><span class="o l-b" aria-hidden="true">o</span><span class="num">3</span></span><a class="pg" href="/dashboard/" aria-label="Demo 4: Dashboard you can check"><span class="o l-g" aria-hidden="true">o</span><span class="num">4</span></a><a class="pg" href="/personal-google/" aria-label="Demo 5: Personal Google"><span class="o l-r" aria-hidden="true">o</span><span class="num">5</span></a><a class="pg-step" href="/dashboard/"><span class="o l-g" aria-hidden="true">s</span><span class="num">Next</span></a></nav>
+<footer class="foot"><p>All sample data is made up. Not affiliated with Google.</p><p>© 2010 - a throwback for GDG Tulsa</p></footer>
+<div class="vh" role="status" aria-live="polite" id="live"></div>
+</body>
+</html>

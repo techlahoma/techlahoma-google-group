@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Agent memories: seed your own AI brain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:wght@700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="gbar" aria-label="Demos"><a href="/">All demos</a> <a href="/mail/">Email</a> <a href="/meeting-followups/">Meetings</a> <a href="/agent-memory/" aria-current="page">Memories</a> <a href="/dashboard/">Dashboard</a> <a href="/personal-google/">Personal Google</a> <a href="/skill/">Your turn</a><span class="gbar-right"><a href="https://github.com/techlahoma/techlahoma-google-group" rel="noopener">Source</a></span></nav>
+<header class="mast"><a class="logo" href="/"><span aria-hidden="true"><span class="l-b">A</span><span class="l-r">c</span><span class="l-y">t</span><span class="l-b">u</span><span class="l-g">a</span><span class="l-r">l</span> Productivity with AI</span><span class="vh">Actual Productivity with AI</span></a><p class="event">Techlahoma × AI Summit · Dec 1, 2026</p></header>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">All demos</a><span aria-hidden="true"> › </span><a href="/agent-memory/">Agent memories</a><span aria-hidden="true"> › </span><span aria-current="page">README.md</span></nav>
+<article class="prose"><h1 id="agent-memories-seed-your-own-ai-brain">Agent memories: seed your own AI brain</h1>
+<ul><li><code>Tease:</code> Give an AI agent a memory in about 30 seconds, then watch a brand-new chat remember what you taught it.</li><li><code>Lede:</code> One pasted prompt copies a small starter "brain" and fills it with seven short, cited notes about tonight's event, the groups behind it, and a made-up attendee's team and weekly report. A second prompt, in a new conversation, answers a question only the brain can answer. A third saves one sentence as a new memory.</li><li><code>Why it matters:</code> Every chat starts from zero, so you re-explain your job each time. A folder of plain notes fixes that, works with any AI app, and stays yours.</li><li><code>Go deeper:</code> <a href="/agent-memory/PROMPT.html">Prompts and presenter script</a> · <a href="/agent-memory/questions.html">Recall questions</a> · <a href="/agent-memory/TEST.html">How to check a run</a> · <a href="/agent-memory/expected/">Reference output</a> · <a href="https://github.com/techlahoma/techlahoma-google-group/blob/main/apps/brain-search/PROMPT.md" rel="noopener">The finale: Brain Search</a></li></ul>
+<p>Workshop demo for "Actual Productivity with AI" (Google Developer Group Tulsa × Women+ in Technology of Tulsa, with Techlahoma), November 19, 2026. The idea comes from Lauren Tan's <a href="https://github.com/poteto/brainmaxxing" rel="noopener">Brainmaxxing</a>: a folder of Markdown notes that an agent reads when it starts and writes to when it learns something.</p>
+<h2 id="try-it-in-5-minutes">Try it in 5 minutes</h2>
+<ol><li>Open this repository in Google Antigravity, or any agent app that can read and write files. The cheapest model works (Gemini Flash, Low).</li><li>Paste <strong>Prompt A</strong> from <a href="/agent-memory/PROMPT.html">PROMPT.md</a>. A new <code>brain/</code> folder appears with seven notes.</li><li>Start a <strong>new conversation</strong> and paste <strong>Prompt B</strong>. It answers from the brain and names the notes it used.</li><li>Paste <strong>Prompt C</strong>. One sentence becomes a memory, and the note changes on screen.</li></ol>
+<p>If a live run goes wrong, <a href="/agent-memory/expected/"><code>expected/</code></a> holds a finished run to show instead.</p>
+<h2 id="what-is-in-the-folder">What is in the folder</h2>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Folder or file</th><th>What it is</th></tr></thead><tbody><tr><td><code>starter/</code></td><td>The empty brain: one page of rules (<code>AGENTS.md</code>), an index with headings, and one example note</td></tr><tr><td><code>sources/</code></td><td>What the agent reads to fill the brain: real public facts with links, plus fictional notes from "Jessica"</td></tr><tr><td><code>brain/</code></td><td>Made by Prompt A. Not saved to the repository</td></tr><tr><td><code>questions.md</code></td><td>Three questions to ask the brain, with the answers to expect</td></tr><tr><td><code>check.ts</code></td><td>A small checker for a finished run. See <a href="/agent-memory/TEST.html">TEST.md</a></td></tr><tr><td><code>expected/</code></td><td>A finished run: the brain, a recall answer, and the brain after a captured memory</td></tr></tbody></table></div>
+<h2 id="what-to-look-for">What to look for</h2>
+<ul><li><strong>Read first, then answer.</strong> In the new conversation, the agent opens <code>AGENTS.md</code> and <code>index.md</code> before it says anything. That habit is the whole memory.</li><li><strong>Every line has a source.</strong> Each fact ends with a link or <code>(source: ...)</code>. If the agent can't cite it, it doesn't write it.</li><li><strong>Two notes, one answer.</strong> Prompt B's answer joins a private fact (who on the team wants a mentor) with a public one (which group offers mentorship).</li><li><strong>Update, not duplicate.</strong> Prompt C changes the existing note and says what the old fact was. It does not make a second note.</li></ul>
+<h2 id="what-is-real-and-what-is-made-up">What is real and what is made up</h2>
+<ul><li><strong>Real:</strong> the event, GDG Tulsa, Women+ in Tech of Tulsa, Techlahoma and Gitwit. Each fact was copied, with its source link, from the workshop's seed brain. The brain says nothing about real people beyond what those public pages list.</li><li><strong>Fictional sample data for the workshop:</strong> Jessica Marlowe, Larkspur Supply Co. and her teammates. Their notes are marked <code>sample: true</code>.</li></ul>
+<h2 id="make-your-own">Make your own</h2>
+<p>Use <strong>Prompt D</strong> in <a href="/agent-memory/PROMPT.html">PROMPT.md</a>. It asks you five questions and writes your first notes. Keep the folder private: on your computer, in a private GitHub repo, or in your own Drive. Leave out passwords, health and money details, and other people's contact details.</p>
+<p>Then go to the finale, <a href="https://github.com/techlahoma/techlahoma-google-group/blob/main/apps/brain-search/PROMPT.md" rel="noopener">Brain Search</a>. It grows the same kind of brain from your real files and meetings and puts a search page on top that runs only on your computer.</p></article><p class="doc-meta"><a href="/agent-memory/README.md">Plain text</a></p>
+</main>
+<nav class="pager" aria-label="Demos in order"><a class="pg-step" href="/meeting-followups/"><span class="o l-b" aria-hidden="true">Dem</span><span class="num">Previous</span></a><a class="pg" href="/mail/" aria-label="Demo 1: Managing email"><span class="o l-r" aria-hidden="true">o</span><span class="num">1</span></a><a class="pg" href="/meeting-followups/" aria-label="Demo 2: Recap meetings with Granola"><span class="o l-y" aria-hidden="true">o</span><span class="num">2</span></a><span class="pg cur" aria-current="page"><span class="o l-b" aria-hidden="true">o</span><span class="num">3</span></span><a class="pg" href="/dashboard/" aria-label="Demo 4: Dashboard you can check"><span class="o l-g" aria-hidden="true">o</span><span class="num">4</span></a><a class="pg" href="/personal-google/" aria-label="Demo 5: Personal Google"><span class="o l-r" aria-hidden="true">o</span><span class="num">5</span></a><a class="pg-step" href="/dashboard/"><span class="o l-g" aria-hidden="true">s</span><span class="num">Next</span></a></nav>
+<footer class="foot"><p>All sample data is made up. Not affiliated with Google.</p><p>© 2010 - a throwback for GDG Tulsa</p></footer>
+<div class="vh" role="status" aria-live="polite" id="live"></div>
+</body>
+</html>

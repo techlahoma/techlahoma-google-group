@@ -51,3 +51,6 @@ target/
 # Talk dashboard demo: never commit a real transcript or generated output.
 demos/talk-dashboard/transcript.txt
 demos/talk-dashboard/output/
+
+# Built copy of the summit demos site
+sites/summit-demos/dist/
