@@ -1,5 +1,10 @@
 # Task: Does your browser have AI built in?
 
+- `Tease:` Show which models are ready.
+- `Lede:` Build a single page that reports model availability.
+- `Why it matters:` Visitors need to know what works in their current browser.
+- `Go deeper:` Read PRD.md for the checks and layout.
+
 Build `browser-ai.html` in this folder so anyone can tell, at a glance, whether their browser exposes a built-in AI model that this page can use now.
 
 - The full spec, layout and acceptance checks are in `PRD.md`. Build only `browser-ai.html`.

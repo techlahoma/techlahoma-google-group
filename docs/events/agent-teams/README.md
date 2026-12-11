@@ -1,5 +1,10 @@
 # Agent team demo: Does your browser have AI built in?
 
+- `Tease:` Run the DevFest agent team demo.
+- `Lede:` Use Codex and Antigravity to build a browser AI checker.
+- `Why it matters:` You can compare the finished page with the evidence behind it.
+- `Go deeper:` Follow the setup and launch instructions below.
+
 From the GDG Tulsa × Techlahoma DevFest talk on agent teams, December 11, 2026, by Sam Carlton.
 
 One prompt in Codex starts a small team from two labs:

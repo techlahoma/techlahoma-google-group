@@ -36,6 +36,15 @@
 
 ## External action authority
 
+An explicit user invocation of `$resolve` or `/resolve` authorizes Git delivery
+in the target repository for that run. Stage and commit all eligible changes,
+including unrelated work, fetch origin, merge the tracked branch if needed,
+and push one reviewed fast-forward update to that branch. This covers the
+workflow's Git helpers, temporary merge worktree and minimal, high-confidence
+validation fixes. Honor narrower user limits and all review, privacy, hook,
+secret scan, branch protection and deployment gates. Stop on uncertain intent.
+No force push, history rewrite or manual deployment is authorized.
+
 - Inspection, audit, explanation, diagnosis, and review are read-only unless
   the user requests a durable local artifact.
 - Edit, fix, and build requests authorize task-scoped local file changes and

@@ -1,5 +1,10 @@
 # Does your browser have AI built in?
 
+- `Tease:` Can this page use a model now?
+- `Lede:` Check each browser API without starting a download.
+- `Why it matters:` Hardware support alone cannot answer that question.
+- `Go deeper:` Use the acceptance checks below to review the page.
+
 Build `browser-ai.html`, one self-contained file with inline CSS and JavaScript. Open it as a top-level page from disk or static hosting. The page checks whether **this website can use a browser-provided model right now**. It makes no network requests of its own. Plain doc links navigate only when clicked. No build, dependencies, keys, or trial tokens.
 
 ## Checks

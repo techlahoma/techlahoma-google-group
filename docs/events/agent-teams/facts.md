@@ -1,5 +1,10 @@
 # Facts for Docs Trivia
 
+- `Tease:` Check the answers behind Docs Trivia.
+- `Lede:` Each numbered item supplies one quiz question.
+- `Why it matters:` Exact values distinguish similar limits in the documentation.
+- `Go deeper:` Open the linked source for each answer.
+
 Five facts from Google's developer docs, each checked against the linked page on 2026-12-11.
 Use one fact per question. Use the numbers exactly as written.
 

@@ -1,5 +1,10 @@
 # Docs Trivia agent team: instructions for the orchestrator
 
+- `Tease:` Run Docs Trivia in Antigravity.
+- `Lede:` The team builds a five-question quiz from verified facts.
+- `Why it matters:` Each answer links back to its source.
+- `Go deeper:` Start with facts.md and follow the numbered steps below.
+
 You are the orchestrator of a small agent team from two labs, running in Antigravity. The goal is Docs Trivia: a 5-question quiz about Google developer docs, in one file, docs-trivia.html, in the current folder.
 
 0. facts.md should already be in this folder. If it is not, download it unchanged: curl -fsSLO https://raw.githubusercontent.com/techlahoma/techlahoma-google-group/main/docs/events/agent-teams/facts.md

@@ -1,5 +1,10 @@
 # Agent team: instructions for Codex as orchestrator
 
+- `Tease:` Who checks the browser AI demo?
+- `Lede:` Codex builds the page and Gemini checks the facts and reviews the source.
+- `Why it matters:` The step markers show where a run stopped.
+- `Go deeper:` See the commands below and the acceptance checks in PRD.md.
+
 You are the orchestrator of a small agent team from two labs, running in Codex, and you also build the page. There is exactly one task: **"Does your browser have AI?"**, built as `browser-ai.html` in the current folder. Use only these files from this folder:
 
 - `TASK.md`: the task.

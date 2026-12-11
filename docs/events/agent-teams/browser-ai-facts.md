@@ -1,5 +1,10 @@
 # Browser AI facts
 
+- `Tease:` What does each browser API promise?
+- `Lede:` Check the numbered claims against the linked documentation.
+- `Why it matters:` Release status and call signatures affect how the page interprets each result.
+- `Go deeper:` Use the sources beside each claim to verify it.
+
 Last checked 2026-12-11. Each number is a recheck for the Google Knowledge Agent. Microsoft, MDN and standards links cover claims outside Google's docs.
 
 1. **Prompt.** Await `LanguageModel.availability()` for defaults. It accepts optional configuration for language and modality. Chrome shipped the API for ordinary web pages in 148 and extensions in 138. Web sampling parameters are a separate trial. [Chrome Prompt API](https://developer.chrome.com/docs/ai/prompt-api), [MDN call](https://developer.mozilla.org/en-US/docs/Web/API/LanguageModel/availability_static)
