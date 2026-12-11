@@ -117,8 +117,6 @@
 - Record what was actually tested, the environment and revision tested, the
   result, and any remaining gap.
 - Use the smallest useful document set. Do not create empty folder scaffolding.
-- Human-facing Markdown documents start with a Smart Brevity Core 4 block:
-  `Tease`, `Lede`, `Why it matters`, and `Go deeper`.
 - Use:
   - `docs/research/<topic>-YYYY-MM-DD.md` for source-backed findings;
   - `docs/plans/<topic>-YYYY-MM-DD.md` for plan and progress;

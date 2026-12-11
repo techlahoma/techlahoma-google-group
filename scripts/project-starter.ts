@@ -288,7 +288,7 @@ function verifyJsonFiles(report: Report): void {
   }
 }
 
-function verifySbc4(report: Report): void {
+function verifyMarkdownTitles(report: Report): void {
   const candidates = [
     join(ROOT, 'README.md'),
     join(ROOT, 'PROJECT.md'),
@@ -311,18 +311,12 @@ function verifySbc4(report: Report): void {
       );
     }),
   ];
-  const required = ['`Tease:`', '`Lede:`', '`Why it matters:`', '`Go deeper:`'];
   for (const path of candidates.toSorted()) {
     if (!existsSync(path)) continue;
     const lines = readFileSync(path, 'utf8').split(/\r?\n/);
     const firstLine = lines.find(line => line.trim()) ?? '';
     if (!firstLine.startsWith('# ')) {
       report.error(`${relative(path)} must start with one level-one title`);
-    }
-    const head = lines.slice(0, 30).join('\n');
-    for (const marker of required) {
-      if (!head.includes(marker))
-        report.error(`${relative(path)} is missing SBC4 marker ${marker}`);
     }
   }
 }
@@ -812,7 +806,7 @@ export function verifyRepository(): Report {
   const report = new Report();
   verifyRequiredPaths(report);
   verifyJsonFiles(report);
-  verifySbc4(report);
+  verifyMarkdownTitles(report);
   verifyMarkdownTables(report);
   verifyLocalMarkdownLinks(report);
   verifyWorkflowPins(report);
