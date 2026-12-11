@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Does your browser have AI built in?</title>
+  <style>
+    * { box-sizing: border-box }
+    body {
+      max-width: 1200px;
+      margin: auto;
+      padding: clamp(20px, 5vh, 56px) 5%;
+      color: black;
+      background: white;
+      font: 16px/1.4 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    h1, h2, p { margin: 0 }
+    h1 { font-size: clamp(22px, 3vw, 36px); letter-spacing: -.04em; line-height: 1.15 }
+    #summary {
+      display: grid;
+      grid-template-columns: minmax(220px, 26%) 1fr;
+      align-items: center;
+      gap: 4%;
+      margin: 22px 0 30px;
+    }
+    #answer { font-size: clamp(96px, 10vw, 128px); font-weight: 850; line-height: 1; letter-spacing: -.065em }
+    #answer.pending { font-size: 4.4vw; grid-column: 1 / -1 }
+    #summary:has(.pending) { min-height: 128px }
+    #answer.pending + div { display: none }
+    #reason { font-size: 20px; font-weight: 550 }
+    #next { margin: 5px 0 12px }
+    a, button { color: inherit; text-decoration: underline; text-underline-offset: 3px }
+    button { padding: 0; border: 0; background: none; font: inherit; cursor: pointer }
+    a:hover, button:hover { text-decoration-thickness: 2px }
+    code { display: block; font-size: 14px; white-space: normal; border-left: 3px solid; padding-left: 10px }
+    #checks {
+      border-top: 2px solid;
+      display: grid;
+      grid-template-rows: repeat(4, auto);
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      column-gap: 4%;
+    }
+    .row, .tool {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .row { padding: 13px 0; border-bottom: 1px solid #bbb }
+    .row a, h2 { font-size: 16px; font-weight: 650 }
+    .status { text-align: right; font-size: 15px; font-variant-numeric: tabular-nums }
+    .status[data-state="available"] { font-weight: 800 }
+    .status[data-state="available"]::before { content: "✓ " }
+    #tools {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 4%;
+      border-block: 2px solid;
+      padding: 14px 0;
+    }
+    footer { margin-top: 18px; font-size: 13px }
+    @media (max-width: 960px) {
+      #summary, #checks, #tools { display: block }
+      #summary { margin: 16px 0 24px }
+      .tool { margin-top: 10px }
+      #answer { font-size: 64px; margin: 8px 0 }
+      #answer.pending { font-size: min(64px, 14vw) }
+      #reason { font-size: 18px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Does your browser have AI built in?</h1>
+    <div id="summary" aria-live="polite" aria-atomic="true">
+      <p id="answer" class="pending">Checking…</p>
+      <div>
+        <p id="reason"></p>
+        <p id="next"></p>
+        <code id="trace"></code>
+      </div>
+    </div>
+    <section id="checks" aria-label="Built-in model checks"></section>
+    <section id="tools">
+      <h2>Tools for running AI models locally</h2>
+    </section>
+  </main>
+  <footer>Facts by the Google Knowledge Agent. Built by GPT. Reviewed by Gemini.</footer>
+  <script>
+    const secure = window.isSecureContext;
+    const chromeDocs = 'https://developer.chrome.com/docs/ai/';
+    const edgeDocs = 'https://learn.microsoft.com/en-us/microsoft-edge/web-ai/';
+    const secureDocs = 'https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Secure_Contexts';
+    const features = [
+      ['LanguageModel', 'Prompt', 'prompt-api', 'prompt-api'],
+      ['Summarizer', 'Summarizer', 'summarizer-api', 'writing-assistance-apis'],
+      ['Translator', 'Translator · English → Spanish', 'translator-api', 'translator-api'],
+      ['LanguageDetector', 'Language Detector', 'language-detection', 'languagedetector-api'],
+      ['Writer', 'Writer', 'writer-api', 'writing-assistance-apis'],
+      ['Rewriter', 'Rewriter', 'rewriter-api', 'writing-assistance-apis'],
+      ['Proofreader', 'Proofreader', 'proofreader-api', 'proofreader-api'],
+    ];
+    const labels = new Map([
+      ['available', 'Ready'],
+      ['downloading', 'Downloading'],
+      ['downloadable', 'Download needed'],
+      ['unavailable', 'Unavailable here'],
+      ['failed', 'Could not check'],
+      ['missing', 'Not exposed'],
+      ['skipped', 'Secure page needed'],
+    ]);
+    let ua = '';
+    let googleChrome = false;
+    try {
+      const agent = navigator.userAgent;
+      if (typeof agent === 'string') ua = agent;
+    } catch {}
+    try {
+      googleChrome = navigator.userAgentData?.brands.some(b => b.brand === 'Google Chrome');
+    } catch {}
+    const edge = /\bEdg\/(\d+)/.exec(ua);
+
+    function model(name) {
+      const generic = 'built-in model (name not exposed)';
+      if (name === 'Translator' || name === 'LanguageDetector') return generic;
+      if (edge) return Number(edge[1]) >= 158 ? 'Aion Instruct (Edge docs)' : generic;
+      return googleChrome ? 'Gemini Nano (Chrome docs)' : generic;
+    }
+
+    function link(text, href) {
+      const anchor = document.createElement('a');
+      anchor.href = href;
+      anchor.textContent = text;
+      return anchor;
+    }
+
+    function addRow(section, title, url, status) {
+      const row = document.createElement('div');
+      row.className = section === 'checks' ? 'row' : 'tool';
+      const value = document.createElement('span');
+      value.className = 'status';
+      value.textContent = status;
+      row.append(link(title, url), value);
+      document.getElementById(section).append(row);
+      return value;
+    }
+
+    async function probe(name) {
+      if (!secure) return {state: 'skipped', trace: 'window.isSecureContext → false · skipped'};
+      const translate = name === 'Translator';
+      const args = translate ? "{ sourceLanguage: 'en', targetLanguage: 'es' }" : '';
+      const call = name + '.availability(' + args + ')';
+      const failed = why => ({state: 'failed', trace: call + ' → ' + why});
+      let pending;
+      try {
+        const api = window[name];
+        const availability = api?.availability;
+        const type = typeof availability;
+        if (type !== 'function') {
+          return {state: 'missing', trace: 'typeof window.' + name + '?.availability → "' + type + '"'};
+        }
+        const options = translate ? [{sourceLanguage: 'en', targetLanguage: 'es'}] : [];
+        pending = Reflect.apply(availability, api, options);
+      } catch {
+        return failed('threw');
+      }
+      let timer;
+      const timeout = Symbol();
+      try {
+        const result = await Promise.race([
+          pending,
+          new Promise(resolve => { timer = setTimeout(() => resolve(timeout), 2000); }),
+        ]);
+        if (result === timeout) return failed('timed out');
+        if (!['available', 'downloading', 'downloadable', 'unavailable'].includes(result)) {
+          return failed('unknown result');
+        }
+        return {state: result, trace: call + ' → "' + result + '"'};
+      } catch {
+        return failed('rejected');
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function accelerator(key) {
+      if (!secure) return labels.get('skipped');
+      try {
+        return navigator[key] == null ? 'Not exposed' : 'Exposed';
+      } catch {
+        return labels.get('failed');
+      }
+    }
+
+    function help() {
+      if (location.protocol === 'file:') return link('Try the same file on an HTTPS site.', secureDocs);
+      if (edge) return link('See how to enable the Prompt API in Edge.', edgeDocs + 'prompt-api#test-the-prompt-api-locally');
+      if (/Firefox\/|FxiOS\//.test(ua)) {
+        return link('Try Firefox’s built-in translation', 'https://support.mozilla.org/en-US/kb/website-translation');
+      }
+      if (/Version\/.*Safari\//.test(ua) && !/Chrome|Chromium|CriOS|Android/.test(ua)) {
+        return link('Try summarizing a page in Safari', 'https://support.apple.com/guide/safari/hide-distractions-when-reading-sfri32632/27.0/mac/27');
+      }
+      return link('Try this in updated desktop Chrome.', chromeDocs + 'get-started');
+    }
+
+    function verdict(results) {
+      const priority = ['available', 'downloading', 'downloadable', 'unavailable', 'failed'];
+      const best = priority.map(state => results.find(row => row.state === state))
+        .find(Boolean) ?? results[0];
+      const {name, title, url, state, trace} = best;
+      const answer = document.getElementById('answer');
+      const reason = document.getElementById('reason');
+      const next = document.getElementById('next');
+      answer.className = '';
+      answer.textContent = state === 'available' ? 'YES' : 'NO';
+      document.getElementById('trace').textContent = trace;
+      if (state === 'available') {
+        reason.textContent = title + ' is ready to use. Model: ' + model(name) + '.';
+        next.append(link('Find the official ' + title + ' demo.', url));
+      } else if (state === 'downloading') {
+        reason.textContent = 'Almost. Your browser is already downloading a model for ' + title + '. Model: ' + model(name) + '.';
+        const reload = document.createElement('button');
+        reload.type = 'button';
+        reload.textContent = 'check again';
+        reload.onclick = () => location.reload();
+        next.append('Wait for the download, then ', reload, '.');
+      } else if (state === 'downloadable') {
+        reason.textContent = 'Almost. Your browser can download one for ' + title + '. Model: ' + model(name) + '.';
+        next.append(link('Find the official ' + title + ' demo to try it.', url));
+      } else if (!secure) {
+        reason.textContent = 'This page needs a secure address to check for built-in AI.';
+        next.append('Open this page over ', link('HTTPS', secureDocs), '.');
+      } else {
+        reason.textContent = 'This page couldn’t confirm a ready built-in AI model.';
+        next.append(help());
+      }
+    }
+
+    const checks = features.map(async ([name, title, chromePath, edgePath]) => {
+      const url = edge ? edgeDocs + edgePath : chromeDocs + chromePath;
+      const value = addRow('checks', title, url, 'Checking…');
+      const result = await probe(name);
+      value.dataset.state = result.state;
+      value.textContent = labels.get(result.state);
+      return {name, title, url, ...result};
+    });
+    addRow('tools', 'WebGPU', 'https://developer.mozilla.org/en-US/docs/Web/API/Navigator/gpu', accelerator('gpu'));
+    addRow('tools', 'WebNN', 'https://webmachinelearning.github.io/webnn/#api-ml', accelerator('ml'));
+    Promise.all(checks).then(verdict);
+  </script>
+</body>
+</html>
