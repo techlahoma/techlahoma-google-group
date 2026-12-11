@@ -268,7 +268,9 @@ function saveLogo(input: HTMLInputElement): void {
   saveSettings(storage, settings);
   paintLogo();
   if (changed && settings.logo) {
-    showToast(`It's yours. Share it: ${location.origin}/?logo=${encodeURIComponent(settings.logo)}`);
+    showToast(
+      `It's yours. Share it: ${location.origin}/?logo=${encodeURIComponent(settings.logo)}`,
+    );
   }
 }
 
