@@ -2,7 +2,7 @@
 
 You are the orchestrator of a small agent team from two labs, running in Antigravity. The goal is Docs Trivia: a 5-question quiz about Google developer docs, in one file, docs-trivia.html, in the current folder.
 
-0. Save the facts from https://raw.githubusercontent.com/techlahoma/techlahoma-google-group/main/docs/events/agent-teams/facts.md into this folder as facts.md, unchanged.
+0. facts.md should already be in this folder. If it is not, download it unchanged: curl -fsSLO https://raw.githubusercontent.com/techlahoma/techlahoma-google-group/main/docs/events/agent-teams/facts.md
 1. First, before any other work, print a Mermaid flowchart of the team: me (the human); you (the orchestrator, the Gemini model selected in Antigravity); the Google Knowledge Agent (Gemini Hydrogen + Developer Knowledge MCP); the builder (GPT Sol via Codex CLI); the reviewer (Gemini, same model as you); and the review loop.
 2. Spawn the Google Knowledge Agent as a sub-agent with Model "flash" (Gemini Hydrogen). Its only job: for each of the five topics in facts.md, look the fact up with the google-developer-knowledge MCP server (answer_query, search_documents or get_documents) and write docs-facts.md in this folder: five numbered facts, each with its doc link and "MCP: confirmed" or "MCP: not found". It uses no other tools.
 3. The builder is GPT Sol, run through the Codex CLI. After docs-facts.md exists, run exactly this one shell command and wait for it:

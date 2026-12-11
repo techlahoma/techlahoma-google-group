@@ -22,15 +22,15 @@ One prompt in Antigravity starts a small team from two labs. The orchestrator dr
 ## Run it
 
 1. Open Antigravity in a new, empty folder.
-2. Paste this prompt:
+2. Paste this prompt. The `curl` line downloads `TEAM.md` and `facts.md` into the folder (curl expands `{TEAM,facts}` itself):
 
    ```text
-   Read https://raw.githubusercontent.com/techlahoma/techlahoma-google-group/main/docs/events/agent-teams/TEAM.md
-   You are the orchestrator it describes; follow every step, starting by saving its facts here.
+   Run: curl -fsSLO "https://raw.githubusercontent.com/techlahoma/techlahoma-google-group/main/docs/events/agent-teams/{TEAM,facts}.md"
+   Then read TEAM.md: you are the orchestrator it describes, so follow every step.
    Go: draw the team as a Mermaid diagram first, then build Docs Trivia in this folder.
    ```
 
-3. Allow the steps Antigravity asks about: reading the GitHub URL, the Developer Knowledge MCP calls, and the `codex exec` command.
+3. Allow the steps Antigravity asks about: the `curl` download, the Developer Knowledge MCP calls, and the `codex exec` command.
 4. Open `docs-trivia.html` when the reviewer's table appears.
 
 A real run takes about two to three minutes. Sub-agent model choices in Antigravity are limited (for example `flash` or `inherit`), so read the orchestrator's last lines to see which model actually did each job.
