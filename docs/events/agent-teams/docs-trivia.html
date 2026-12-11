@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docs Trivia</title>
+  <style>
+    :root {
+      font-family: system-ui, sans-serif;
+      color: #101010;
+      background: #fff;
+      font-synthesis: none;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+
+    .shell {
+      width: min(100%, 91rem);
+      min-height: 100svh;
+      margin-inline: auto;
+      padding: clamp(1rem, 3.3vw, 3.5rem);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: clamp(1rem, 3vh, 2.25rem);
+    }
+
+    header, footer {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .5rem 1.5rem;
+    }
+
+    header {
+      border-bottom: 2px solid currentColor;
+      padding-bottom: .8rem;
+    }
+
+    .brand { font-weight: 850; font-size: clamp(1.2rem, 2vw, 1.9rem); }
+    #progress { font-weight: 650; }
+    main { align-self: center; }
+    h1, p { margin: 0; }
+
+    .topic {
+      margin-bottom: .65rem;
+      font-size: clamp(.95rem, 1.5vw, 1.4rem);
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 27ch;
+      font-size: clamp(1.8rem, min(4.75vw, 9svh), 5rem);
+      line-height: 1.05;
+      letter-spacing: -.04em;
+      overflow-wrap: anywhere;
+      margin-bottom: clamp(1rem, 3vh, 2.2rem);
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(.55rem, 1.35vw, 1.25rem);
+    }
+
+    button {
+      color: inherit;
+      background: #fff;
+      border: 2px solid #101010;
+      border-radius: 0;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid #101010;
+      outline-offset: 4px;
+    }
+
+    .answer {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: clamp(.5rem, 1.3vw, 1.3rem);
+      min-height: clamp(3.3rem, 9svh, 6.5rem);
+      padding: .55em .7em;
+      text-align: left;
+      font-size: clamp(1.12rem, min(3vw, 5.4svh), 2.75rem);
+      font-weight: 650;
+      line-height: 1.1;
+      overflow-wrap: anywhere;
+    }
+
+    .answer:disabled { opacity: 1; cursor: default; }
+    .answer:enabled:hover, .action:hover { background: #ececec; }
+    .answer[data-marker="correct"] { color: #fff; background: #101010; }
+    .answer[data-marker="wrong"] { box-shadow: inset 0 0 0 2px #101010; }
+    .letter { font: 700 .67em ui-monospace, monospace; }
+    .feedback { margin-top: clamp(.7rem, 2vh, 1.5rem); }
+    .feedback p { font-size: clamp(1rem, 2vw, 1.65rem); line-height: 1.32; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .6rem 1.5rem;
+      margin-top: .7rem;
+    }
+
+    .action {
+      min-height: 44px;
+      padding: .45em .85em;
+      font-size: clamp(1rem, 1.6vw, 1.4rem);
+      font-weight: 750;
+    }
+
+    a { color: inherit; text-underline-offset: .2em; font-weight: 650; }
+    #score { font-size: clamp(1.4rem, 3.5vw, 3rem); margin-bottom: 1rem; }
+    footer { border-top: 1px solid #101010; padding-top: .65rem; font-size: .85rem; }
+
+    @media (max-width: 32rem) {
+      .choices { grid-template-columns: 1fr; }
+    }
+
+    @media (max-height: 36rem) and (min-width: 33rem) {
+      .shell { gap: .6rem; padding-block: .7rem; }
+      h1 { margin-bottom: .65rem; }
+      .feedback { margin-top: .55rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <span class="brand">Docs Trivia</span>
+      <span id="progress"></span>
+    </header>
+    <main>
+      <section id="quiz" aria-labelledby="question">
+        <p class="topic" id="topic"></p>
+        <h1 id="question" tabindex="-1"></h1>
+        <div class="choices" id="choices" aria-label="Choose an answer" role="group"></div>
+        <div class="feedback" id="feedback" hidden>
+          <p id="verdict" tabindex="-1"></p>
+          <div class="actions">
+            <a id="source" target="_blank" rel="noopener noreferrer">Read the docs (opens in a new tab)</a>
+            <button class="action" id="next" type="button">Next question</button>
+          </div>
+        </div>
+      </section>
+      <section id="results" aria-labelledby="finish" hidden>
+        <h1 id="finish" tabindex="-1">Quiz complete</h1>
+        <p id="score"></p>
+        <button class="action" id="restart" type="button">Play again</button>
+      </section>
+      <noscript>Enable JavaScript to play Docs Trivia.</noscript>
+    </main>
+    <footer>Facts checked against Google developer docs · Built and reviewed by Codex</footer>
+  </div>
+
+  <script>
+    "use strict";
+
+    const questions = [
+      {
+        topic: "Firestore",
+        question: "What’s the size limit for one Firestore document?",
+        choices: ["6 KiB", "1 MiB − 89 bytes", "1 MiB", "10 MiB"],
+        answer: 2,
+        detail: "A document tops out at 1 MiB (1,048,576 bytes). A single field value tops out at 1 MiB minus 89 bytes (1,048,487 bytes).",
+        source: "https://firebase.google.com/docs/firestore/quotas#collections_documents_and_fields",
+      },
+      {
+        topic: "Google Docs API",
+        question: "How many indexes does 😄 take in the Docs API?",
+        choices: ["1", "2", "3", "4"],
+        answer: 1,
+        detail: "The Docs API counts UTF-16 code units. This emoji takes two code units because it uses a surrogate pair.",
+        source: "https://developers.google.com/workspace/docs/api/concepts/structure",
+      },
+      {
+        topic: "Android",
+        question: "What API level shipped with Android 4.0.3 and 4.0.4?",
+        choices: ["API level 13", "API level 14", "API level 16", "API level 15"],
+        answer: 3,
+        detail: "Ice Cream Sandwich 4.0.3 and 4.0.4 use API level 15. Versions 4.0.1 and 4.0.2 use level 14.",
+        source: "https://source.android.com/docs/setup/reference/build-numbers",
+      },
+      {
+        topic: "Maps JavaScript API",
+        question: "What’s the last API version that supports KmlLayer?",
+        choices: ["3.65", "3.66", "3.67", "3.68"],
+        answer: 0,
+        detail: "Version 3.65 is the last version with KmlLayer. It’s unavailable in version 3.66 and later.",
+        source: "https://developers.google.com/maps/documentation/javascript/quick-reference",
+      },
+      {
+        topic: "Maps URLs",
+        question: "Which parameter must a Google Maps directions URL include?",
+        choices: ["key=YOUR_KEY", "travelmode=driving", "api=1", "origin=Tulsa"],
+        answer: 2,
+        detail: "Directions links start with /maps/dir/?api=1. Every Maps URL needs api=1, and you can use it without an API key.",
+        source: "https://developers.google.com/maps/documentation/urls/get-started",
+      },
+    ];
+
+    const progress = document.getElementById("progress");
+    const quiz = document.getElementById("quiz");
+    const topic = document.getElementById("topic");
+    const question = document.getElementById("question");
+    const choices = document.getElementById("choices");
+    const feedback = document.getElementById("feedback");
+    const verdict = document.getElementById("verdict");
+    const source = document.getElementById("source");
+    const next = document.getElementById("next");
+    const results = document.getElementById("results");
+    const finish = document.getElementById("finish");
+    const score = document.getElementById("score");
+    const restart = document.getElementById("restart");
+
+    let index = 0;
+    let correct = 0;
+
+    function showQuestion(moveFocus) {
+      const item = questions[index];
+      progress.textContent = `Question ${index + 1} of ${questions.length}`;
+      topic.textContent = item.topic;
+      question.textContent = item.question;
+      feedback.hidden = true;
+      choices.replaceChildren();
+
+      for (const [choiceIndex, label] of item.choices.entries()) {
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.type = "button";
+        const letter = document.createElement("span");
+        letter.className = "letter";
+        letter.textContent = "ABCD"[choiceIndex];
+        letter.setAttribute("aria-hidden", "true");
+        const text = document.createElement("span");
+        text.textContent = label;
+        button.append(letter, text);
+        button.addEventListener("click", () => revealAnswer(choiceIndex));
+        choices.append(button);
+      }
+
+      if (moveFocus) question.focus();
+    }
+
+    function revealAnswer(selected) {
+      if (!feedback.hidden) return;
+
+      const item = questions[index];
+      const isCorrect = selected === item.answer;
+      if (isCorrect) correct += 1;
+
+      for (const button of choices.children) button.disabled = true;
+      choices.children[item.answer].dataset.marker = "correct";
+      if (!isCorrect) choices.children[selected].dataset.marker = "wrong";
+
+      const outcome = document.createElement("strong");
+      outcome.textContent = isCorrect ? "Correct." : `Incorrect. The answer is ${item.choices[item.answer]}.`;
+      verdict.replaceChildren(outcome, ` ${item.detail}`);
+      source.href = item.source;
+      next.textContent = index + 1 === questions.length ? "See score" : "Next question";
+      feedback.hidden = false;
+      verdict.focus();
+    }
+
+    next.addEventListener("click", () => {
+      if (feedback.hidden || quiz.hidden) return;
+
+      index += 1;
+      if (index < questions.length) {
+        showQuestion(true);
+        return;
+      }
+
+      progress.textContent = "";
+      score.textContent = `${correct} out of ${questions.length} correct`;
+      quiz.hidden = true;
+      results.hidden = false;
+      finish.focus();
+    });
+
+    restart.addEventListener("click", () => {
+      index = 0;
+      correct = 0;
+      results.hidden = true;
+      quiz.hidden = false;
+      showQuestion(true);
+    });
+
+    showQuestion(false);
+  </script>
+</body>
+</html>

@@ -43,6 +43,14 @@ The earlier version of the demo: Gemini in Antigravity orchestrates and GPT Sol 
 - [`TEAM.md`](TEAM.md): the full team instructions the orchestrator follows.
 - [`facts.md`](facts.md): the five topics, each with its source page.
 
+### Saved Docs Trivia run
+
+The December 11 Codex run produced a [standalone quiz](docs-trivia.html) and a [verified fact sheet](docs-facts.md). Download the HTML file and open it locally to play. The five questions, feedback, score, and replay work offline. Opening a source link requires internet access.
+
+Codex checked each fact against Google's documentation. Developer Knowledge MCP was unavailable in the chat, and the queued Sol and Gemini jobs were canceled before they started. This Codex session built the quiz and a separate Codex agent reviewed all five answers. A browser-free interaction check covered feedback, scoring, and replay. Projector layout was checked by inspection.
+
+For a full Antigravity team run, use the instructions below.
+
 ## What you need (Antigravity team)
 
 - [Antigravity](https://antigravity.google/), signed in. The demo used Gemini Neon (Low) as the orchestrator.
