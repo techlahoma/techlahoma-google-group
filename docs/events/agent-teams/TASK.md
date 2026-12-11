@@ -1,8 +1,9 @@
-# Task: Docs Trivia
+# Task: Does your browser have AI built in?
 
-Build docs-trivia.html in this folder: a 5-question quiz about Google developer docs, one question per fact in docs-facts.md.
+Build `browser-ai.html` in this folder so anyone can tell, at a glance, whether their browser exposes a built-in AI model that this page can use now.
 
-- One self-contained file, no network.
-- For a projector: one question per screen, no scrolling, huge type, black on white.
-- Click an answer to see right or wrong and its doc link. Score at the end.
-- Footer: Facts by Gemini Hydrogen via Google's Developer Knowledge MCP. Built by GPT Sol. Reviewed by Gemini Hydrogen.
+- The full spec, layout and acceptance checks are in `PRD.md`. Build only `browser-ai.html`.
+- The facts to use are in `browser-ai-facts.md`, after the Google Knowledge Agent has confirmed them (its answer is saved as `docs-facts.md`).
+- The Knowledge Agent checks the numbered Google claims in one pass with the Developer Knowledge MCP server, with priority on the API shape, release status and model name. Claims outside Google's docs keep the Microsoft, MDN and standards links already given in the facts file. Keep any claim nobody could confirm out of the page copy.
+- The reviewer checks the page against the acceptance checks in `PRD.md` and returns a table: **Check | PASS/FAIL | Evidence | Doc link**. Fix any FAIL and ask for one recheck. Report any skipped or unverified check.
+- Aim for two to three minutes. Keep the run in the terminal; do not open a browser.

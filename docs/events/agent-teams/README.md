@@ -1,25 +1,55 @@
-# Agent team demo: Docs Trivia
+# Agent team demo: Does your browser have AI built in?
 
 From the GDG Tulsa × Techlahoma DevFest talk on agent teams, December 11, 2026, by Sam Carlton.
 
-One prompt in Antigravity starts a small team from two labs. The orchestrator draws the team as a Mermaid diagram, then:
+One prompt in Codex starts a small team from two labs:
 
-- a **Google Knowledge Agent** (a Gemini Hydrogen sub-agent) checks five facts with Google's Developer Knowledge MCP server and writes `docs-facts.md`,
-- a **builder** (GPT Sol, run through the Codex CLI) builds `docs-trivia.html`, a five-question quiz about Google developer docs,
-- a **reviewer** (a Gemini sub-agent on the orchestrator's model) checks every answer and returns a PASS/FAIL table with doc links.
+- **GPT Sol in Codex** orchestrates: it downloads the files below, draws the team as a Mermaid diagram, and builds `browser-ai.html`, a one-file page that answers YES or NO and names the built-in AI APIs your browser exposes.
+- A **Google Knowledge Agent** (Gemini Hydrogen, run through the Antigravity CLI) confirms the facts with Google's Developer Knowledge MCP server.
+- A **reviewer** (Gemini Hydrogen, through the Antigravity CLI) checks the page against the acceptance checks and returns a PASS/FAIL table with doc links.
 
-## Files
+## Files (Codex team, "Does your browser have AI?")
+
+- [`CODEX.md`](CODEX.md): the team and its steps, for Codex as orchestrator.
+- [`TASK.md`](TASK.md): the task.
+- [`PRD.md`](PRD.md): the page spec and acceptance checks.
+- [`browser-ai-facts.md`](browser-ai-facts.md): the numbered facts the Knowledge Agent confirms.
+
+## What you need (Codex team)
+
+- The [Codex CLI](https://github.com/openai/codex), installed and signed in.
+- [Antigravity](https://antigravity.google/) with its CLI (`agy`) signed in, and Google's Developer Knowledge MCP server connected, as set up in Google's codelab: [sam.lc/lab](https://sam.lc/lab).
+
+## Run it (Codex team)
+
+Open Codex in a new, empty folder and paste:
+
+```text
+Run the agent team at github.com/techlahoma/techlahoma-google-group/tree/main/docs/events/agent-teams
+Use the terminal to download CODEX.md from that folder and follow it as the orchestrator.
+Draw the team as a Mermaid diagram first. Then build "Does your browser have AI?" in this folder.
+```
+
+Codex will ask to run `curl` (to download the files) and `agy` (the Gemini agents) outside its sandbox, because both need the network. Allow them.
+
+---
+
+# Alternative: Antigravity orchestrates (Docs Trivia)
+
+The earlier version of the demo: Gemini in Antigravity orchestrates and GPT Sol builds a Docs Trivia quiz through the Codex CLI.
+
+## Files (Antigravity team, Docs Trivia)
 
 - [`TEAM.md`](TEAM.md): the full team instructions the orchestrator follows.
 - [`facts.md`](facts.md): the five topics, each with its source page.
 
-## What you need
+## What you need (Antigravity team)
 
 - [Antigravity](https://antigravity.google/), signed in. The demo used Gemini Neon (Low) as the orchestrator.
 - Google's Developer Knowledge MCP server connected in Antigravity, as set up in Google's codelab: [sam.lc/lab](https://sam.lc/lab).
 - The [Codex CLI](https://github.com/openai/codex) installed and signed in, so `codex exec` works in a terminal. Without it, the builder step fails and the orchestrator should say so.
 
-## Run it
+## Run it (Antigravity team)
 
 1. Open Antigravity in a new, empty folder.
 2. Paste this prompt. The `curl` line downloads `TEAM.md` and `facts.md` into the folder (curl expands `{TEAM,facts}` itself):
