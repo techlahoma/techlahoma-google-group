@@ -12,4 +12,10 @@ if ! command -v betterleaks >/dev/null 2>&1; then
   exit 1
 fi
 
-betterleaks git --pre-commit --staged --redact --no-banner .
+# Betterleaks 1.10 does not load the repository's allowlists on its own, so name them.
+config_args=()
+if [ -f .betterleaks.toml ]; then
+  config_args=(--config .betterleaks.toml)
+fi
+
+betterleaks git --pre-commit --staged --redact --no-banner ${config_args[@]+"${config_args[@]}"} .

@@ -123,4 +123,7 @@ jobs:
           install_args: betterleaks
 
       - name: Scan complete history for secrets
-        run: mise exec -- betterleaks git --log-opts="--all" --redact --no-banner .
+        run: |
+          config_args=()
+          if [ -f .betterleaks.toml ]; then config_args=(--config .betterleaks.toml); fi
+          mise exec -- betterleaks git --log-opts="--all" --redact --no-banner "${config_args[@]}" .

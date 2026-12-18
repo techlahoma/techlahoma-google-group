@@ -456,7 +456,7 @@
     {
       "path": "scripts/hooks/gitleaks-staged",
       "policy": "managed",
-      "base_sha256": "59559aa0c9bb5cdb5e3b3dd7392a2c13e7827f3a2e6b77e5a28d49d123d0cc39"
+      "base_sha256": "afaf151090a878179c3aa87134dcafe27cb8fc34f8bf9643918ef027787b48bc"
     },
     {
       "path": "scripts/project-starter.ts",
